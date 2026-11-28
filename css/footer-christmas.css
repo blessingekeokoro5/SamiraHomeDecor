@@ -1,0 +1,56 @@
+.fr-seasonal-address {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+}
+.fr-seasonal-address > div:first-child { min-width: 0; }
+.fr-christmas-scene {
+  position: relative;
+  flex: 0 1 clamp(66px, 22vw, 116px);
+  height: clamp(98px, 31vw, 148px);
+  margin-inline-start: auto;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fr-christmas-star {
+  position: absolute;
+  inset: 4% 0 auto;
+  color: #ecd297;
+  text-align: center;
+  font: 24px/1 Georgia, serif;
+  text-shadow: 0 0 12px #d6ad62;
+}
+.fr-christmas-tree {
+  position: absolute;
+  inset: 21% 5% 11%;
+  background:
+    radial-gradient(circle at 50% 17%, #e9c580 0 2px, transparent 3px),
+    radial-gradient(circle at 60% 39%, #e9c580 0 2px, transparent 3px),
+    radial-gradient(circle at 38% 49%, #f5deaa 0 2px, transparent 3px),
+    radial-gradient(circle at 66% 66%, #f5deaa 0 2px, transparent 3px),
+    radial-gradient(circle at 25% 74%, #e9c580 0 2px, transparent 3px),
+    radial-gradient(circle at 49% 76%, #dcb470 0 2px, transparent 3px),
+    linear-gradient(100deg, #17493a, #35715b 47%, #133c33);
+  clip-path: polygon(50% 0%, 67% 29%, 60% 29%, 81% 56%, 71% 56%, 100% 86%, 57% 86%, 57% 100%, 43% 100%, 43% 86%, 0% 86%, 29% 56%, 19% 56%, 40% 29%, 33% 29%);
+}
+.fr-christmas-snow { position: absolute; inset: 0; overflow: hidden; }
+.fr-christmas-snow i {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fff9eb;
+  opacity: 0;
+}
+.fr-snow-visible .fr-christmas-snow i { animation: fr-christmas-fall 4.8s var(--d) linear both; }
+@keyframes fr-christmas-fall {
+  10%, 78% { opacity: .8; }
+  100% { transform: translate(12px, 226px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fr-snow-visible .fr-christmas-snow i { animation: none; }
+}

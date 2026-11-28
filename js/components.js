@@ -473,6 +473,7 @@ function buildFooter() {
 
   return `
   <footer class="site-footer">
+    <link rel="stylesheet" href="/css/footer-christmas.css">
     <div class="news-bar">
       <div class="container news-bar-inner">
         <div class="news-copy">
@@ -525,13 +526,22 @@ function buildFooter() {
             <a href="${SAMIRA.socials.youtube}" target="_blank" rel="noopener" aria-label="YouTube">${YOUTUBE_SVG}</a>
           </div>
 
-          <div class="fr-office">
-            <strong>Office</strong>
-            Samira Home Decor<br>Klemzig, SA 5087
-          </div>
-          <div class="fr-office">
-            <strong>Mail</strong>
-            PO Box 109, Klemzig,<br>SA 5087, Australia
+          <div class="fr-seasonal-address">
+            <div>
+              <div class="fr-office">
+                <strong>Office</strong>
+                Samira Home Decor<br>Klemzig, SA 5087
+              </div>
+              <div class="fr-office">
+                <strong>Mail</strong>
+                PO Box 109, Klemzig,<br>SA 5087, Australia
+              </div>
+            </div>
+            <div class="fr-christmas-scene" aria-hidden="true">
+              <span class="fr-christmas-star">✦</span>
+              <span class="fr-christmas-tree"></span>
+              <span class="fr-christmas-snow"><i style="--x:7%;--y:-14px;--d:-0s;--size:2px"></i><i style="--x:44%;--y:-31px;--d:-0.4s;--size:3px"></i><i style="--x:81%;--y:-48px;--d:-0.8s;--size:4px"></i><i style="--x:22%;--y:-65px;--d:-1.2000000000000002s;--size:2px"></i><i style="--x:59%;--y:-82px;--d:-1.6s;--size:3px"></i><i style="--x:0%;--y:-27px;--d:-2s;--size:4px"></i><i style="--x:37%;--y:-44px;--d:-2.4000000000000004s;--size:2px"></i><i style="--x:74%;--y:-61px;--d:-0s;--size:3px"></i><i style="--x:15%;--y:-78px;--d:-0.4s;--size:4px"></i><i style="--x:52%;--y:-23px;--d:-0.8s;--size:2px"></i><i style="--x:89%;--y:-40px;--d:-1.2000000000000002s;--size:3px"></i><i style="--x:30%;--y:-57px;--d:-1.6s;--size:4px"></i><i style="--x:67%;--y:-74px;--d:-2s;--size:2px"></i><i style="--x:8%;--y:-19px;--d:-2.4000000000000004s;--size:3px"></i><i style="--x:45%;--y:-36px;--d:-0s;--size:4px"></i><i style="--x:82%;--y:-53px;--d:-0.4s;--size:2px"></i></span>
+            </div>
           </div>
 
           <p class="fr-ref">Your customer reference #:<br><strong class="fr-brand" id="custRef">&mdash;</strong></p>
@@ -1090,7 +1100,20 @@ function injectComponents() {
   const f = document.getElementById("site-footer");
   if (h) h.innerHTML = buildHeader();
   renderSeasonalCollections(h);
-  if (f) { f.innerHTML = buildFooter(); setCustomerRef(); initFooterAccordion(); }
+  if (f) {
+    f.innerHTML = buildFooter();
+    setCustomerRef();
+    initFooterAccordion();
+    const scene = f.querySelector(".fr-christmas-scene");
+    if (scene && "IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        scene.classList.add("fr-snow-visible");
+        observer.disconnect();
+      }, { threshold: 0.25 });
+      observer.observe(scene);
+    }
+  }
   document.body.insertAdjacentHTML("beforeend", buildFloating());
   document.body.insertAdjacentHTML("beforeend", buildMemberModal());
   document.body.insertAdjacentHTML("beforeend", buildSearchOverlay());
