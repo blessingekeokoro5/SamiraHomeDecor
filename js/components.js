@@ -167,7 +167,7 @@ function buildHeader() {
     office: "office.html",
     outdoor: "outdoor.html",
     kitchen: "kitchenware.html",
-    hampers: "hampers.html",
+    hampers: "gifts-packaging.html",
     lifestyle: "lifestyle.html",
     sale: "sale.html"
   };
@@ -180,6 +180,7 @@ function buildHeader() {
     "corporate gifting": "corporate-gifting.html",
     "create my own hamper": "hamper-maker.html",
     "shop all hampers": "hampers.html",
+    "by occasion": "hampers.html#gift-catalogue",
     "gift cards": "gift-cards.html",
     "request a bulk quote": "packaging.html#bulk",
     "on sale": "sale.html",
@@ -200,8 +201,21 @@ function buildHeader() {
     return dest + (dest.indexOf("?") > -1 ? "&" : "?") + "sub=" + encodeURIComponent(l);
   };
 
+  const categories = MEGA_MENU.filter(category => category.key !== "lifestyle").map(category => {
+    if (category.key !== "hampers") return category;
+    return {
+      ...category,
+      label: "Gifts, Packaging &amp; Lifestyle",
+      columns: [...category.columns, {
+        title: "Lifestyle",
+        page: "hampers.html?collection=lifestyle#gift-catalogue",
+        links: ["Browse Lifestyle Gifts"]
+      }]
+    };
+  });
+
   // Mega menu markup
-  const megaMarkup = MEGA_MENU.map(cat => {
+  const megaMarkup = categories.map(cat => {
     const cols = cat.columns.map(col => {
       return `
       <div class="mega-col">
@@ -265,7 +279,7 @@ function buildHeader() {
         </div>
       </div>`;
 
-  const catTabs = MEGA_MENU.map(cat => {
+  const catTabs = categories.map(cat => {
     const href = catDest(cat);
     return `<li data-cat="${cat.key}"><a href="${href}">${cat.label} ${IC.caret}</a></li>`;
   }).join("");
@@ -289,7 +303,7 @@ function buildHeader() {
     { label: "Mirrors & Wall Art", href: "home-decor.html?sub=Mirrors", icon: "◇" },
     { label: "Rugs, Cushions & Throws", href: "home-decor.html?sub=Rugs", icon: "▧" },
     { label: "Kitchen & Dining", href: "kitchenware.html", icon: "⌂" },
-    { label: "Gifts & Hampers", href: "hampers.html", icon: "🎁" },
+    { label: "Gifts, Packaging & Lifestyle", href: "gifts-packaging.html", icon: "🎁" },
     { label: "All Home Décor", href: "home-decor.html", icon: "✦" }
   ];
   const inspirationRows = [

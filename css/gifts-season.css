@@ -1,0 +1,57 @@
+.gift-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #10263b;
+  color: white;
+  margin: 20px 0 30px;
+}
+.gift-slide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 365px;
+  background: #11273b;
+}
+.gift-slide[hidden], .gift-catalogue [hidden] { display: none; }
+.gift-slide:nth-of-type(2) { background: #294236; }
+.gift-slide:nth-of-type(3) { background: #511f2b; }
+.gift-slide-copy { padding: clamp(24px, 6vw, 76px); align-self: center; }
+.gift-slide h1, .gift-slide h2 { color: white; font-size: clamp(2rem, 4.4vw, 4rem); line-height: 1.05; margin: 8px 0 12px; }
+.gift-slide p { color: #f7e9d1; margin-bottom: 16px; }
+.gift-slide .gift-season-label { color: #f2cb83; font-size: .85rem; letter-spacing: .13em; text-transform: uppercase; }
+.gift-slide-img { width: 100%; height: 100%; max-height: 410px; object-fit: cover; }
+.gift-hero-controls { position: absolute; inset: auto 12px 12px auto; display: flex; flex-wrap: wrap; gap: 6px; }
+.gift-hero-controls button { background: #10263b; color: white; border: 1px solid #e8cf9d; border-radius: 30px; padding: 5px 12px; font: inherit; cursor: pointer; }
+.gift-catalogue { padding: 0 0 36px; }
+.gift-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 760px; margin: 18px 0; }
+.gift-filters label { display: grid; gap: 4px; font-weight: 600; }
+.gift-filters input, .gift-filters select { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid #d2cbbc; border-radius: 8px; background: #fff; color: #10263b; font: inherit; }
+.gift-products { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 16px; }
+.gift-product { display: flex; flex-direction: column; min-width: 0; border: 1px solid #e5dece; border-radius: 12px; overflow: hidden; background: #fff; }
+.gift-product img { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; background: white; }
+.gift-product div { display: grid; gap: 7px; padding: 15px; }
+.gift-product h3, .gift-product p { margin: 0; }
+.gift-product h3 { font-size: 1.13rem; }
+.gift-product p { font-size: .9rem; }
+.gift-product a { justify-self: start; }
+.gift-more-row { margin-top: 22px; }
+.gift-details { margin: 14px 0; }
+.gift-details summary { cursor: pointer; font-weight: 600; }
+.gift-details ul { columns: 3 190px; padding-left: 22px; }
+.gift-details button { border: 0; padding: 4px 0; background: none; color: #10263b; font: inherit; text-decoration: underline; cursor: pointer; text-align: left; }
+@media (max-width: 650px) {
+  .gift-slide { grid-template-columns: 1fr; min-height: 0; }
+  .gift-slide-copy { padding: 25px 20px 18px; }
+  .gift-slide-img { height: 200px; }
+  .gift-filters { grid-template-columns: 1fr; }
+  .gift-products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .gift-product div { padding: 10px; }
+}
+.samira-christmas-banner { background: #60243a; color: #fff8eb; }
+.samira-christmas-banner .container { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 22px; align-items: center; min-height: 190px; padding-block: 16px; }
+.samira-christmas-banner h2 { color: #fff8eb; margin: 0 0 6px; font-size: clamp(1.55rem, 3vw, 2.8rem); }
+.samira-christmas-banner p { margin: 0 0 12px; }
+.samira-christmas-banner img { width: 100%; height: clamp(115px, 20vw, 212px); object-fit: cover; object-position: center; border-radius: 12px; }
+@media (max-width: 520px) {
+  .samira-christmas-banner .container { gap: 12px; }
+}

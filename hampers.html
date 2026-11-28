@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="canonical" href="https://samirahomedecor.com.au/hampers.html">
   <title>Gift Hampers Australia | Custom &amp; Corporate Gifts | Samira Home Decor</title>
-  <meta name="description" content="Explore Samira Home Decor gifting, build a custom hamper or send a gift card while we prepare our new collection.">
+  <meta name="description" content="Browse Christmas gifts, hampers, promotional packs and lifestyle gifts at Samira Home Decor.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Samira Home Decor">
   <meta property="og:image" content="https://samirahomedecor.com.au/assets/hero.jpg">
@@ -21,14 +21,6 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon-sys.png">
   <link rel="stylesheet" href="css/styles.css?v=70">
   <style>
-    .gh-head { background: linear-gradient(180deg, #f6efe4, var(--cream)); padding: 26px 0 8px; }
-    .gh-head h1 { font-size: clamp(2rem, 4.6vw, 3rem); margin: 8px 0 6px; }
-    .gh-head p { color: var(--body); margin: 0 0 16px; max-width: 560px; }
-    .gh-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 520px; }
-    .gh-btns .btn { width: 100%; justify-content: center; text-align: center; min-height: 50px; display: inline-flex; align-items: center; padding: 12px 10px; }
-    .gh-perks { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 14px 0 0; }
-    .gh-perks li { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: .8rem; color: var(--ink); }
-    @media (max-width: 640px) { .gh-btns .btn { font-size: .66rem; letter-spacing: .08em; } .gh-perks li { font-size: .72rem; } }
     .gh-custom { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 4px 18px; }
     .gh-custom summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 14px 0; }
     .gh-custom summary::-webkit-details-marker { display: none; }
@@ -38,36 +30,60 @@
     .gh-custom[open] summary b { transform: rotate(45deg); }
     .gh-custom .form-card { box-shadow: none; border: 0; padding: 4px 0 18px; }
   </style>
+  <link rel="stylesheet" href="css/gifts-season.css">
 </head>
 <body data-page="hampers.html">
   <div id="site-header"></div>
 
-  <!-- Gifts header -->
-  <section class="gh-head">
-    <div class="container">
-      <div class="breadcrumb"><a href="index.html">Home</a> / <a href="gifts-packaging.html">Gifts &amp; Packaging</a> / Gift Hampers</div>
-      <h1>Gift Hampers</h1>
-      <p>Build your own hamper or send a Samira Home Decor gift card.</p>
-      <div class="gh-btns">
-        <a class="btn btn--dark" href="hamper-maker.html">✦ Build your own hamper</a>
-        <a class="btn btn--outline" href="gift-cards.html">💳 Gift cards</a>
+  <main class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <a href="gifts-packaging.html">Gifts, Packaging &amp; Lifestyle</a> / Gifts</div>
+    <section class="gift-hero" aria-label="Christmas gifting slideshow">
+      <article class="gift-slide">
+        <div class="gift-slide-copy">
+          <span class="gift-season-label">Christmas at Samira</span>
+          <h1>Christmas gifts &amp; hampers</h1>
+          <p>Festive hampers, keepsakes and gifts for the people on your list.</p>
+          <a class="btn btn--primary" href="#gift-catalogue">Browse Christmas gifts</a>
+        </div>
+        <img class="gift-slide-img" src="/gift-photos/cache/aebc8dc8184494fa83ebfe0a0c782197/9/3/9329772109546_main.jpg" alt="Christmas gift sack with festive treats" fetchpriority="high">
+      </article>
+      <article class="gift-slide" hidden>
+        <div class="gift-slide-copy">
+          <h2>For home and outdoors</h2>
+          <p>Find entertaining gifts, picnic accessories and everyday favourites.</p>
+          <a class="btn btn--primary" href="hampers.html?collection=lifestyle#gift-catalogue">Browse lifestyle gifts</a>
+        </div>
+        <img class="gift-slide-img" src="/gift-photos/cache/aebc8dc8184494fa83ebfe0a0c782197/h/p/hpc0012-2601_main.jpg" alt="BBQ Lover’s Gift Box" loading="lazy">
+      </article>
+      <article class="gift-slide" hidden>
+        <div class="gift-slide-copy">
+          <h2>Gifts for teams and clients</h2>
+          <p>Explore gift packs, custom packaging and products for bulk orders.</p>
+          <a class="btn btn--primary" href="corporate-gifting.html">Corporate gifting</a>
+        </div>
+        <img class="gift-slide-img" src="/gift-photos/cache/aebc8dc8184494fa83ebfe0a0c782197/o/f/office-pack-set-02.jpg" alt="Office gift pack with a notebook, pen and drink bottle" loading="lazy">
+      </article>
+      <div class="gift-hero-controls">
+        <button type="button" id="gift-prev" aria-label="Previous slide">‹</button>
+        <button type="button" id="gift-pause">Pause</button>
+        <button type="button" id="gift-next" aria-label="Next slide">›</button>
       </div>
-      <ul class="gh-perks">
-        <li>⚡ Express 3 to 5 business days</li>
-        <li>🎀 Navy &amp; gold gift wrap</li>
-        <li>🚚 Free shipping over $3,500</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:18px">
-    <div class="container">
-      <div class="section-head">
-        <h2>A new gift collection is coming</h2>
-        <p>We’re preparing a new range of ready-made gifts and hampers.</p>
+    </section>
+    <section class="gift-catalogue" id="gift-catalogue">
+      <h2>Browse gifts</h2>
+      <p>Ask us to confirm your total, stock and delivery date before ordering.</p>
+      <div class="gift-filters">
+        <label>Search gifts <input type="search" id="gift-search" placeholder="e.g. hampers, picnic or candles"></label>
+        <label>Collection <select id="gift-category"><option value="">All gifts</option><option value="lifestyle">Lifestyle</option></select></label>
       </div>
-    </div>
-  </section>
+      <details class="gift-details"><summary>See all categories</summary><ul id="gift-category-directory"></ul></details>
+      <p role="status" id="gift-results">Loading gifts…</p>
+      <div class="gift-products" id="gift-products"></div>
+      <div class="gift-more-row"><button class="btn btn--outline" type="button" id="gift-more" hidden>Show more gifts</button></div>
+      <p><a href="hamper-maker.html">Build your own hamper</a> · <a href="gift-cards.html">Send a gift card</a></p>
+      <noscript><p>Enable JavaScript to browse the product list, or <a href="mailto:hello@samirahomedecor.com.au">email us</a> for help.</p></noscript>
+    </section>
+  </main>
 
   <!-- Prefer us to style it? -->
   <section class="section">
@@ -102,5 +118,6 @@
   <script src="js/cart.js?v=39"></script>
   <script src="js/main.js?v=22"></script>
 
+  <script src="js/gifts-season.js"></script>
 </body>
 </html>

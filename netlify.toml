@@ -202,3 +202,23 @@
   [headers.values]
     Access-Control-Allow-Origin = "*"
     Cache-Control = "public, max-age=300, must-revalidate"
+
+
+# Send the old Lifestyle collection entry points to the new supplier range.
+[[redirects]]
+  from = "/lifestyle.html"
+  to = "/hampers.html?collection=lifestyle#gift-catalogue"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/lifestyle"
+  to = "/hampers.html?collection=lifestyle#gift-catalogue"
+  status = 302
+  force = true
+
+# Serve catalogue photos at a storefront path without downloading the catalogue.
+[[redirects]]
+  from = "/gift-photos/*"
+  to = "https://www.dynamicgift.com.au/media/catalog/product/:splat"
+  status = 200
