@@ -41,6 +41,39 @@
       .gp-body h2 { font-size: 1.35rem; }
       .gp-links a { font-size: .76rem; padding: 8px 10px; }
     }
+    .gp-christmas { background: #101f37; color: #fff5e4; }
+    .gp-christmas-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+    .gp-christmas-copy { align-self: center; padding: clamp(22px, 5vw, 66px); }
+    .gp-christmas-copy h2 { color: #fff5e4; font: 600 clamp(1.9rem, 4vw, 3.5rem)/1.05 Georgia, serif; margin: 0 0 14px; }
+    .gp-christmas-copy p { margin: 0 0 22px; }
+    .gp-christmas-copy .btn { background: #e1bf82; color: #101f37; }
+    .gp-christmas-photo { position: relative; overflow: hidden; min-height: 260px; }
+    .gp-christmas-photo img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center 43%; }
+    .gp-snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .gp-snow i { position: absolute; top: -12px; left: var(--x); width: var(--r); height: var(--r); border-radius: 50%; background: #fff; opacity: .8; animation: gp-fall var(--t) var(--d) linear infinite; }
+    @keyframes gp-fall { to { top: 105%; transform: translateX(22px); } }
+    .gp-christmas-bar { display: flex; background: #0e3b2d; border-block: 1px solid #b38b50; }
+    .gp-christmas-window { min-width: 0; flex: 1; overflow: hidden; }
+    .gp-christmas-track { display: flex; width: max-content; animation: gp-scroll 26s linear infinite; }
+    .gp-christmas-track ul { display: flex; align-items: center; width: max-content; gap: 28px; margin: 0; padding: 10px 14px; list-style: none; white-space: nowrap; }
+    .gp-christmas-track a, .gp-christmas-copy-label, .gp-christmas-toggle { color: #fff3d7; font-size: .85rem; }
+    .gp-christmas-track a:focus-visible { outline: 2px solid #e1bf82; outline-offset: 2px; }
+    .gp-christmas-track li::before { content: "✦"; color: #e1bf82; margin-right: 12px; }
+    .gp-christmas-toggle { flex: none; min-width: 44px; min-height: 44px; padding: 0 8px; background: transparent; border: 0; border-left: 1px solid #b38b50; cursor: pointer; }
+    @keyframes gp-scroll { to { transform: translateX(-50%); } }
+    .gp-christmas:focus-within .gp-christmas-window, .gp-christmas.gp-paused .gp-christmas-window { overflow-x: auto; }
+    .gp-christmas:focus-within .gp-christmas-track, .gp-christmas.gp-paused .gp-christmas-track { animation: none; }
+    .gp-christmas.gp-paused .gp-snow i { animation-play-state: paused; }
+    .gp-christmas-window:hover .gp-christmas-track { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) {
+      .gp-snow, .gp-christmas-toggle { display: none; }
+      .gp-christmas-window { overflow-x: auto; }
+      .gp-christmas-track { animation: none; }
+    }
+    @media (max-width: 600px) {
+      .gp-christmas-hero { grid-template-columns: 1fr; }
+      .gp-christmas-photo { min-height: 210px; }
+    }
   </style>
 </head>
 <body data-page="gifts-packaging.html">
@@ -53,6 +86,40 @@
       <p>Choose gifts to treat someone special, or packaging for your business.</p>
     </div>
   </section>
+
+  <section class="gp-christmas" aria-labelledby="gp-christmas-title">
+    <div class="gp-christmas-bar">
+      <nav class="gp-christmas-window" aria-label="Christmas collections">
+        <div class="gp-christmas-track">
+          <ul><li><a href="/hampers?collection=Christmas#gift-catalogue">Christmas Hampers</a></li><li><a href="/hamper-maker">Custom Gifts</a></li><li><a href="/hampers?collection=Promotional%20Gift%20Packs#gift-catalogue">Corporate Gift Packs</a></li><li><a href="/packaging#signature-packaging">Gift Packaging</a></li></ul>
+          <ul aria-hidden="true" inert><li><span class="gp-christmas-copy-label">Christmas Hampers</span></li><li><span class="gp-christmas-copy-label">Custom Gifts</span></li><li><span class="gp-christmas-copy-label">Corporate Gift Packs</span></li><li><span class="gp-christmas-copy-label">Gift Packaging</span></li></ul>
+        </div>
+      </nav>
+      <button class="gp-christmas-toggle" type="button" aria-label="Pause Christmas effects">❚❚</button>
+    </div>
+    <div class="gp-christmas-hero">
+      <div class="gp-christmas-copy">
+        <h2 id="gp-christmas-title">Shop this Christmas season</h2>
+        <p>Thoughtful gifts, festive hampers and beautiful wrapping.</p>
+        <a class="btn" href="/hampers?collection=Christmas#gift-catalogue">Explore Christmas gifts →</a>
+      </div>
+      <div class="gp-christmas-photo">
+        <img src="/assets/gifts-packaging-christmas.webp" alt="Christmas tree, wrapped gifts and a fireplace dressed with a velvet bow">
+        <div class="gp-snow" aria-hidden="true"><i style="--x:4%;--r:2px;--t:5s;--d:-1s"></i><i style="--x:41%;--r:3px;--t:6s;--d:-8s"></i><i style="--x:78%;--r:4px;--t:7s;--d:-2s"></i><i style="--x:15%;--r:5px;--t:8s;--d:-9s"></i><i style="--x:52%;--r:2px;--t:9s;--d:-3s"></i><i style="--x:89%;--r:3px;--t:10s;--d:-10s"></i><i style="--x:26%;--r:4px;--t:11s;--d:-4s"></i><i style="--x:63%;--r:5px;--t:5s;--d:-11s"></i><i style="--x:0%;--r:2px;--t:6s;--d:-5s"></i><i style="--x:37%;--r:3px;--t:7s;--d:-12s"></i><i style="--x:74%;--r:4px;--t:8s;--d:-6s"></i><i style="--x:11%;--r:5px;--t:9s;--d:-13s"></i><i style="--x:48%;--r:2px;--t:10s;--d:-7s"></i><i style="--x:85%;--r:3px;--t:11s;--d:-1s"></i><i style="--x:22%;--r:4px;--t:5s;--d:-8s"></i><i style="--x:59%;--r:5px;--t:6s;--d:-2s"></i><i style="--x:96%;--r:2px;--t:7s;--d:-9s"></i><i style="--x:33%;--r:3px;--t:8s;--d:-3s"></i><i style="--x:70%;--r:4px;--t:9s;--d:-10s"></i><i style="--x:7%;--r:5px;--t:10s;--d:-4s"></i><i style="--x:44%;--r:2px;--t:11s;--d:-11s"></i><i style="--x:81%;--r:3px;--t:5s;--d:-5s"></i><i style="--x:18%;--r:4px;--t:6s;--d:-12s"></i><i style="--x:55%;--r:5px;--t:7s;--d:-6s"></i><i style="--x:92%;--r:2px;--t:8s;--d:-13s"></i><i style="--x:29%;--r:3px;--t:9s;--d:-7s"></i></div>
+      </div>
+    </div>
+  </section>
+  <script>
+    (() => {
+      const button = document.querySelector('.gp-christmas-toggle');
+      const section = button.closest('.gp-christmas');
+      button.addEventListener('click', () => {
+        const paused = section.classList.toggle('gp-paused');
+        button.textContent = paused ? '▶' : '❚❚';
+        button.setAttribute('aria-label', paused ? 'Play Christmas effects' : 'Pause Christmas effects');
+      });
+    })();
+  </script>
 
   <section class="section gp-choose">
     <div class="container">
