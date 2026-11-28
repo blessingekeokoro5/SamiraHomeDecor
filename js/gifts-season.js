@@ -64,8 +64,19 @@
     if (product.minimum > 1) details.append(node('p', 'Minimum order ' + product.minimum));
     details.append(node('p', product.estimate == null ? 'Price on request' : 'Guide price ' + currency.format(product.estimate)));
     const action = node('a', 'Request a quote');
+    const reference = 'SHD-' + product.reference.replace(/(^|-)dynamic(?=-|$)-?/gi, '$1').replace(/-$/, '');
+    const brief = [
+      'I’d like a quote for ' + product.name + '.',
+      '',
+      'Quantity: ',
+      'Branding or personalisation: ',
+      'Delivery postcode and country: ',
+      'Date needed: ',
+      '',
+      'Product reference: ' + reference,
+    ].join('\n');
     action.href = 'mailto:hello@samirahomedecor.com.au?subject=' + encodeURIComponent('Gift enquiry — ' + product.name)
-      + '&body=' + encodeURIComponent('I’d like a quote for ' + product.name + '.\n\nQuantity: \nDelivery postcode and country: \nDate needed: \n\nProduct reference: ' + product.reference);
+      + '&body=' + encodeURIComponent(brief);
     details.append(action);
     item.append(photo, details);
     return item;
