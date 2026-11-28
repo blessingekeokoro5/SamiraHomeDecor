@@ -34,7 +34,6 @@ const collections = {
   "kitchenware.html": ["Kitchenware"],
   "outdoor.html": ["Outdoor"],
   "office.html": ["Office"],
-  "lifestyle.html": ["Lifestyle"],
 };
 const POSTS = load("js/blog.js", "POSTS") || [];
 
@@ -42,7 +41,7 @@ const POSTS = load("js/blog.js", "POSTS") || [];
 const STATIC = [
   ["", 1.0], ["shop.html", 0.9], ["digital-products.html", 0.8], ["furniture.html", 0.9],
   ...Object.keys(collections).map((page) => [page, 0.85]), ["ready-to-ship-dining-kitchen.html", 0.9], ["gift-cards.html", 0.7], ["hamper-maker.html", 0.6],
-  ["hampers.html", 0.7], ["corporate-gifting.html", 0.7], ["staging.html", 0.8], ["portfolio.html", 0.7], ["trade.html", 0.6],
+  ["gifts-packaging.html", 0.7], ["hampers.html", 0.7], ["corporate-gifting.html", 0.7], ["staging.html", 0.8], ["portfolio.html", 0.7], ["trade.html", 0.6],
   ["styled-spaces.html", 0.8], ["property-styling-staging.html", 0.7], ["interior-design.html", 0.7], ["vacation-rentals.html", 0.7],
   ["personal-shopping.html", 0.7], ["cleaning-services.html", 0.7], ["store-locator.html", 0.5], ["become-a-supplier.html", 0.6],
   ["rewards.html", 0.6], ["refer-a-friend.html", 0.6], ["christmas-vouchers.html", 0.5], ["careers.html", 0.5],
