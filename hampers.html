@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="canonical" href="https://samirahomedecor.com.au/hampers.html">
   <title>Gift Hampers Australia | Custom &amp; Corporate Gifts | Samira Home Decor</title>
-  <meta name="description" content="Browse Australian gift hampers for birthdays, celebrations and corporate gifting, or design a custom hamper.">
+  <meta name="description" content="Explore Samira Home Decor gifting, build a custom hamper or send a gift card while we prepare our new collection.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Samira Home Decor">
   <meta property="og:image" content="https://samirahomedecor.com.au/assets/hero.jpg">
@@ -20,25 +20,6 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon-sys.png">
   <link rel="stylesheet" href="css/styles.css?v=70">
-  <style>
-    .kit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; align-items: stretch; }
-    .kit-card { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
-    .kit-shot { height: 260px; background: #fff; display: flex; align-items: center; justify-content: center; padding: 12px; box-sizing: border-box; overflow: hidden; border-bottom: 1px solid var(--line); }
-    .kit-shot img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
-    .kit-shot.no-img::after { content: "Photo coming"; font-size: 0.76rem; color: var(--muted); letter-spacing: 0.08em; }
-    .kit-card figcaption { padding: 13px 15px; }
-    .kit-card strong { display: block; font-size: 0.92rem; color: var(--ink); }
-    .kit-card small { color: var(--muted); font-size: 0.8rem; line-height: 1.45; display: block; margin-top: 3px; }
-    .ch-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line); aspect-ratio: 4 / 3; }
-    .ch-shots span { background: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 6px; box-sizing: border-box; }
-    .ch-shots img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
-    .ch-list { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
-    .occ-pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 0 26px; }
-    .occ { border: 1.5px solid var(--line); background: #fff; color: var(--body); border-radius: 999px;
-      padding: 8px 16px; font-family: var(--font-body); font-size: 0.86rem; cursor: pointer; transition: all var(--tr); }
-    .occ:hover { border-color: var(--rose-soft); }
-    .occ.on { background: var(--rose); border-color: var(--rose); color: #fff; }
-  </style>
   <style>
     .gh-head { background: linear-gradient(180deg, #f6efe4, var(--cream)); padding: 26px 0 8px; }
     .gh-head h1 { font-size: clamp(2rem, 4.6vw, 3rem); margin: 8px 0 6px; }
@@ -66,7 +47,7 @@
     <div class="container">
       <div class="breadcrumb"><a href="index.html">Home</a> / <a href="gifts-packaging.html">Gifts &amp; Packaging</a> / Gift Hampers</div>
       <h1>Gift Hampers</h1>
-      <p>Ready-made hampers, or build your own, beautifully wrapped with a personal note.</p>
+      <p>Build your own hamper or send a Samira Home Decor gift card.</p>
       <div class="gh-btns">
         <a class="btn btn--dark" href="hamper-maker.html">✦ Build your own hamper</a>
         <a class="btn btn--outline" href="gift-cards.html">💳 Gift cards</a>
@@ -81,25 +62,10 @@
 
   <section class="section" style="padding-top:18px">
     <div class="container">
-      <div class="section-head reveal"><span class="eyebrow">Ready to gift</span><h2>Hampers we've put together</h2>
-        <p>Buy one as it is, or open it in the Hamper Maker and change anything you like.</p></div>
-      <div class="occ-pills" id="occPills"></div>
-      <div class="grid grid-3" id="curatedGrid"></div>
-      <p class="form-note" style="text-align:center;margin-top:20px">Prices are the sum of what's inside. Packaging and dispatch are chosen at the next step.</p>
-    </div>
-  </section>
-
-  <!-- Signature packaging -->
-  <section class="section bg-cream2" id="signature-packaging">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Our packaging</span>
-        <h2>Signature navy &amp; gold packaging</h2>
-        <p>Every gift leaves here in navy and gold. Choose <strong>Ready to send</strong> and it's packed in a plain navy box with gold ribbon, our foil sticker and a hand-written tag, dispatched in 3 to 5 business days. Choose <strong>signature packaging</strong> and it arrives in one of our printed kits below, made to order in 14 working days.</p>
+      <div class="section-head">
+        <h2>A new gift collection is coming</h2>
+        <p>We’re preparing a new range of ready-made gifts and hampers.</p>
       </div>
-      <div class="kit-grid reveal" id="kitGrid"></div>
-      <p class="form-note" style="text-align:center;margin-top:18px">The printed kits below are made to order, so allow <strong>14 working days</strong>. In a hurry? <strong>Ready to send</strong> dispatches in 3 to 5 business days and still arrives navy, gold and hand-tied. Needed for a particular date? Tell us when you order and we'll confirm before you pay.</p>
-
     </div>
   </section>
 
@@ -136,82 +102,5 @@
   <script src="js/cart.js?v=39"></script>
   <script src="js/main.js?v=22"></script>
 
-  <script>
-    // the same kits the hamper builder offers
-    (function () {
-      var el = document.getElementById("kitGrid");
-      if (!el || typeof PACKAGING_KITS === "undefined") return;
-      el.innerHTML = PACKAGING_KITS.filter(function (k) { return !k.hidden; }).map(function (k) {
-        return '<figure class="kit-card">' +
-          '<div class="kit-shot">' + (k.img ? '<img src="' + k.img + '" alt="' + k.name + '" loading="lazy" onerror="this.closest(\'.kit-shot\').classList.add(\'no-img\');this.remove()">' : '') + '</div>' +
-          '<figcaption><strong>' + k.name + (k.price != null ? ' · ' + (k.price ? money(k.price) : 'Free') : '') + '</strong><small>' + k.note + '</small></figcaption>' +
-          '</figure>';
-      }).join("");
-    })();
-  </script>
-
-  <script>
-    /* Ready-made hampers, drawn from the same item list as the builder */
-    var hampOcc = "All";
-    function setOcc(o) { hampOcc = o; renderCurated(); }
-    function renderOccPills() {
-      var el = document.getElementById("occPills");
-      if (!el) return;
-      var list = ["All"].concat(CURATED_HAMPERS.map(function (c) { return c.occasion; })
-        .filter(function (v, i, a) { return v && a.indexOf(v) === i; }));
-      el.innerHTML = list.map(function (o) {
-        return '<button type="button" class="occ' + (o === hampOcc ? ' on' : '') + '" onclick="setOcc(\'' + o + '\')">' + o + '</button>';
-      }).join("");
-    }
-    function renderCurated() {
-      renderOccPills();
-      var grid = document.getElementById("curatedGrid");
-      if (!grid || typeof CURATED_HAMPERS === "undefined") return;
-      function item(id) { return HAMPER_ITEMS.find(function (h) { return h.id === id; }); }
-      var shown = CURATED_HAMPERS.filter(function (c) { return hampOcc === "All" || c.occasion === hampOcc; });
-
-      grid.innerHTML = shown.map(function (c) {
-        var items = c.items.map(item).filter(Boolean);
-        var total = items.reduce(function (n, i) { return n + i.price; }, 0);
-        var shots = items.filter(function (i) { return i.img; }).slice(0, 4);
-        return '<article class="card reveal ch-card">' +
-            '<div class="ch-shots">' + shots.map(function (i) {
-              return '<span><img src="' + i.img + '" alt="' + i.name + '" loading="lazy" onerror="this.remove()"></span>';
-            }).join("") + '</div>' +
-            '<div class="card-body">' +
-              '<span class="cat" style="color:var(--rose-deep);font-weight:500">' + c.occasion + ' · ' + c.tagline + '</span>' +
-              '<h3>' + c.name + '</h3>' +
-              '<p class="ch-list">' + items.map(function (i) { return i.name; }).join(" · ") + '</p>' +
-              '<div class="product-foot"><span class="price">' + money(total) + '</span>' +
-              '<button class="btn btn--primary btn--sm" onclick="addCurated(\'' + c.id + '\')">Add to cart</button></div>' +
-            '</div>' +
-          '</article>';
-      }).join("");
-      if (typeof initReveal === "function") initReveal();
-    }
-    renderCurated();
-
-    function addCurated(id) {
-      var c = CURATED_HAMPERS.find(function (x) { return x.id === id; });
-      if (!c) return;
-      var items = c.items.map(function (i) { return HAMPER_ITEMS.find(function (h) { return h.id === i; }); }).filter(Boolean);
-      var total = items.reduce(function (n, i) { return n + i.price; }, 0);
-      var cart = getCart();
-      cart.push({
-        id: "hamper-" + Date.now(),
-        name: c.name,
-        price: total,
-        cat: "Gift Hamper",
-        ph: "rose",
-        qty: 1,
-        packaging: "Plain navy gift box, gold ribbon & tag",
-        dispatch: "Ready to send, 3 to 5 business days",
-        contents: "Packed in: plain navy gift box · Dispatch: 3 to 5 business days · " + items.map(function (i) { return i.name; }).join(", "),
-        hamper: items.map(function (i) { return { id: i.id, qty: 1 }; })
-      });
-      saveCart(cart);
-      showToast(c.name + " added to your cart 🎁");
-    }
-  </script>
 </body>
 </html>
