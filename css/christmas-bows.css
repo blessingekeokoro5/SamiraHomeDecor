@@ -1,0 +1,62 @@
+.shd-festive {
+  display: flex;
+  justify-content: center;
+  padding: 6px clamp(6px, 3vw, 18px);
+  background: #f9f0df;
+  border-bottom: 1px solid #c6a15b;
+}
+
+.shd-festive a {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, auto) auto;
+  align-items: center;
+  gap: clamp(6px, 2vw, 20px);
+  padding: 3px clamp(7px, 2vw, 18px);
+  color: #10213d;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.shd-festive a:hover .shd-festive-label,
+.shd-festive a:focus-visible .shd-festive-label {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.shd-festive a:focus-visible {
+  outline: 2px solid #70243b;
+  outline-offset: 2px;
+  border-radius: 5px;
+}
+
+.shd-festive-santa {
+  display: block;
+  width: clamp(40px, 11vw, 56px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid #ba8c46;
+  border-radius: 50%;
+  background: #efd6ae;
+}
+
+.shd-festive-label {
+  font: 600 clamp(15px, 3.5vw, 24px)/1.15 Georgia, serif;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.shd-festive-bow {
+  position: relative;
+  display: block;
+  width: clamp(29px, 8vw, 56px);
+  aspect-ratio: 1.6;
+  background:
+    radial-gradient(ellipse at center, #e8bd68 0 11%, transparent 12%),
+    linear-gradient(145deg, #581328 5%, #a84054 48%, #6e1932 77%, #b05161);
+  clip-path: polygon(50% 36%, 16% 1%, 5% 11%, 0 39%, 10% 58%, 37% 57%, 19% 97%, 39% 85%, 50% 57%, 62% 85%, 81% 97%, 63% 57%, 90% 58%, 100% 39%, 95% 11%, 84% 1%);
+}
+
+@media (max-width: 360px) {
+  .shd-festive a { padding-inline: 4px; }
+}

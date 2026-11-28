@@ -342,6 +342,15 @@ function buildHeader() {
     </div>`;
 
   return `
+  <link rel="stylesheet" href="/css/christmas-bows.css">
+  <div class="shd-festive">
+    <a href="/hampers?collection=Christmas#gift-catalogue">
+      <span class="shd-festive-bow" aria-hidden="true"></span>
+      <img class="shd-festive-santa" src="/assets/christmas-santa-portrait.webp" width="56" height="56" alt="Santa Claus">
+      <span class="shd-festive-label">Shop this Christmas season <span aria-hidden="true">→</span></span>
+      <span class="shd-festive-bow" aria-hidden="true"></span>
+    </a>
+  </div>
   <div class="top-utility">
     <div class="container top-utility-inner">
       <div class="tu-left"><a href="policy.html?doc=returns">✓ 30-Day Returns · Free shipping over $3,500</a></div>
