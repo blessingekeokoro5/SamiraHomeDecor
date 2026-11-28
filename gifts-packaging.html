@@ -61,8 +61,8 @@
     .gp-christmas-track li::before { content: "✦"; color: #e1bf82; margin-right: 12px; }
     .gp-christmas-toggle { flex: none; min-width: 44px; min-height: 44px; padding: 0 8px; background: transparent; border: 0; border-left: 1px solid #b38b50; cursor: pointer; }
     @keyframes gp-scroll { to { transform: translateX(-50%); } }
-    .gp-christmas:focus-within .gp-christmas-window, .gp-christmas.gp-paused .gp-christmas-window { overflow-x: auto; }
-    .gp-christmas:focus-within .gp-christmas-track, .gp-christmas.gp-paused .gp-christmas-track { animation: none; }
+    .gp-christmas:has(.gp-christmas-track a:focus-visible) .gp-christmas-window, .gp-christmas.gp-paused .gp-christmas-window { overflow-x: auto; }
+    .gp-christmas:has(.gp-christmas-track a:focus-visible) .gp-christmas-track, .gp-christmas.gp-paused .gp-christmas-track { animation: none; }
     .gp-christmas.gp-paused .gp-snow i { animation-play-state: paused; }
     .gp-christmas-window:hover .gp-christmas-track { animation-play-state: paused; }
     @media (prefers-reduced-motion: reduce) {
