@@ -979,10 +979,114 @@ function initNewsletterPopup() {
 }
 
 /* ---- Inject on load ---- */
+function renderSeasonalCollections(header) {
+  if (!header || document.querySelector(".shd-seasonal")) return;
+
+  const festivePhoto = "/assets/gifts-packaging-christmas.webp";
+  const christmas = "/hampers?collection=Christmas#gift-catalogue";
+  const corporate = "/hampers?collection=Promotional%20Gift%20Packs#gift-catalogue";
+  const wrapping = "/packaging#signature-packaging";
+  const gifts = ["/hampers", "Gifts & Hampers", "/assets/cat-gifting.png"];
+  const packaging = [wrapping, "Gift Packaging", "/assets/packaging/ribbon-box.webp"];
+  const homeTiles = [
+    gifts,
+    ["/home-decor", "Home Décor", "/assets/nav/home-decor.png"],
+    ["/dining", "Dining & Entertaining", "/assets/products/lx59.webp"],
+    packaging
+  ];
+  const giftTiles = [
+    [christmas, "Christmas Hampers", festivePhoto],
+    ["/hamper-maker", "Custom Hampers", gifts[2]],
+    [corporate, "Corporate Gift Packs", "/assets/cat-lifestyle.png"],
+    packaging
+  ];
+  const roomEdits = {
+    "living-room.html": ["A welcoming living room", [
+      ["Sofas & Seating", "/assets/products/lx02.webp"],
+      ["Coffee & Side Tables", "/assets/products/hd05.webp"],
+      ["TV Units", "/assets/products/lx08.webp"]
+    ]],
+    "home-decor.html": ["Finishing touches for Christmas", [
+      ["Vases", "/assets/products/hd02.webp"],
+      ["Mirrors", "/assets/products/kl14.webp"]
+    ]],
+    "dining.html": ["Set the scene for Christmas dinner", [
+      ["Dining Tables", "/assets/products/lx59.webp"],
+      ["Dining Chairs", "/assets/products/lx36.webp"],
+      ["Bar & Counter Stools", "/assets/products/kl25.webp"]
+    ]],
+    "bedroom.html": ["Make guests feel at home", [
+      ["Quilt Covers", "/assets/products/bl078.webp"],
+      ["Blankets", "/assets/products/bl280.webp"],
+      ["Bedside Tables", "/assets/products/lx74.webp"]
+    ]],
+    "bathroom.html": ["Get the guest bathroom ready", [
+      ["Soap Dispensers", "/assets/products/bt01-5.webp"],
+      ["Vanity Trays", "/assets/nav/bathroom.png"]
+    ]],
+    "office.html": ["Refresh your home office", [
+      ["Desks", "/assets/nav/office.png"],
+      ["Office Chairs", "/assets/products/of01.webp"]
+    ]],
+    "outdoor.html": ["Make room for outdoor celebrations", [
+      ["Outdoor Lounges", "/assets/products/lx37.webp"],
+      ["Chairs", "/assets/products/lx91.webp"]
+    ]],
+    "kitchenware.html": ["From Christmas prep to the table", [
+      ["Dinnerware", "/assets/nav/kitchenware.png"],
+      ["Bakeware", "/assets/products/kw01-1.webp"]
+    ]]
+  };
+  const edits = {
+    "index.html": ["Christmas at Samira", homeTiles],
+    "shop.html": ["Shop by collection this Christmas", homeTiles],
+    "gifts-packaging.html": ["Find the right Christmas gift", giftTiles],
+    "hampers.html": ["Find a hamper for every occasion", giftTiles.slice(0, 3)],
+    "corporate-gifting.html": ["Corporate gifts for the festive season", [
+      giftTiles[2], gifts, packaging
+    ]],
+    "packaging.html": ["Wrap and present your Christmas gifts", [
+      packaging,
+      ["/packaging#bulk", "Bulk Packaging Quotes", "/assets/packaging/box-trio.webp"]
+    ]]
+  };
+  const page = document.body.dataset.page;
+  const room = roomEdits[page];
+  const edit = edits[page] || (room && [room[0], room[1].map(([label, photo]) =>
+    ["/" + page + "?sub=" + encodeURIComponent(label) + "#roomGrid", label, photo]
+  )]);
+  if (!edit) return;
+
+  const [title, cards] = edit;
+  const homepage = page === "index.html";
+  const tiles = cards.map(([url, label, photo]) => `
+      <a class="shd-seasonal-tile" href="${url}">
+        <img src="${photo}" alt="" width="400" height="280" loading="lazy" decoding="async">
+        <span>${label} <span aria-hidden="true">→</span></span>
+      </a>`).join("");
+  const block = `
+    <link rel="stylesheet" href="/css/seasonal-collections.css">
+    <section class="shd-seasonal" aria-labelledby="shd-seasonal-title">
+      ${homepage ? `
+      <div class="shd-seasonal-feature">
+        <div>
+          <h2 id="shd-seasonal-title">${title}</h2>
+          <p>Find festive hampers, thoughtful gifts and pieces for a warm welcome.</p>
+          <a href="${christmas}">Shop Christmas gifts <span aria-hidden="true">→</span></a>
+        </div>
+        <img src="${festivePhoto}" alt="Christmas tree and wrapped gifts beside a fireplace with a velvet bow" width="900" height="600" decoding="async">
+      </div>` : `<h2 id="shd-seasonal-title">${title}</h2>`}
+      <div class="shd-seasonal-grid shd-seasonal-grid-${cards.length}">${tiles}</div>
+    </section>`;
+  const anchor = document.querySelector(".gp-christmas, .collection-hero, .page-banner, .gift-hero") || header;
+  anchor.insertAdjacentHTML("afterend", block);
+}
+
 function injectComponents() {
   const h = document.getElementById("site-header");
   const f = document.getElementById("site-footer");
   if (h) h.innerHTML = buildHeader();
+  renderSeasonalCollections(h);
   if (f) { f.innerHTML = buildFooter(); setCustomerRef(); initFooterAccordion(); }
   document.body.insertAdjacentHTML("beforeend", buildFloating());
   document.body.insertAdjacentHTML("beforeend", buildMemberModal());
