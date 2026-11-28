@@ -124,7 +124,10 @@
         entry.append(button);
         directory.append(entry);
       }
-      if (new URLSearchParams(location.search).get('collection') === 'lifestyle') filter.value = 'lifestyle';
+      const collectionName = new URLSearchParams(location.search).get('collection');
+      if (collectionName === 'lifestyle' || groups.some(group => group.name === collectionName)) {
+        filter.value = collectionName;
+      }
       filter.addEventListener('change', refresh);
       search.addEventListener('input', refresh);
       more.addEventListener('click', renderMore);
