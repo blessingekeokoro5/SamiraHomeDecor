@@ -342,6 +342,7 @@ function buildHeader() {
     </div>`;
 
   return `
+  ${page === "index.html" ? "" : `
   <link rel="stylesheet" href="/css/christmas-bows.css">
   <div class="shd-festive">
     <a href="/hampers?collection=Christmas#gift-catalogue">
@@ -351,6 +352,7 @@ function buildHeader() {
       <span class="shd-festive-bow" aria-hidden="true"></span>
     </a>
   </div>
+  `}
   <div class="top-utility">
     <div class="container top-utility-inner">
       <div class="tu-left"><a href="policy.html?doc=returns">✓ 30-Day Returns · Free shipping over $3,500</a></div>
@@ -1078,7 +1080,8 @@ function renderSeasonalCollections(header) {
       </div>` : `<h2 id="shd-seasonal-title">${title}</h2>`}
       <div class="shd-seasonal-grid shd-seasonal-grid-${cards.length}">${tiles}</div>
     </section>`;
-  const anchor = document.querySelector(".gp-christmas, .collection-hero, .page-banner, .gift-hero") || header;
+  const anchor = (homepage ? document.querySelector("section.hero") :
+    document.querySelector(".gp-christmas, .collection-hero, .page-banner, .gift-hero")) || header;
   anchor.insertAdjacentHTML("afterend", block);
 }
 
