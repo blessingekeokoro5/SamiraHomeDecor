@@ -19,8 +19,8 @@
 .gift-slide h1, .gift-slide h2 { color: white; font-size: clamp(2rem, 4.4vw, 4rem); line-height: 1.05; margin: 8px 0 12px; }
 .gift-slide p { color: #f7e9d1; margin-bottom: 16px; }
 .gift-slide .gift-season-label { color: #f2cb83; font-size: .85rem; letter-spacing: .13em; text-transform: uppercase; }
-.gift-slide-img { width: 100%; height: 100%; max-height: 410px; object-fit: cover; }
-.gift-hero-controls { position: absolute; inset: auto 12px 12px auto; display: flex; flex-wrap: wrap; gap: 6px; }
+.gift-slide-img { width: 100%; height: clamp(300px, 38vw, 440px); align-self: center; box-sizing: border-box; padding: 18px; object-fit: contain; background: #fbf7ef; }
+.gift-hero-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 12px; }
 .gift-hero-controls button { background: #10263b; color: white; border: 1px solid #e8cf9d; border-radius: 30px; padding: 5px 12px; font: inherit; cursor: pointer; }
 .gift-catalogue { padding: 0 0 36px; }
 .gift-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 760px; margin: 18px 0; }
@@ -42,7 +42,7 @@
 @media (max-width: 650px) {
   .gift-slide { grid-template-columns: 1fr; min-height: 0; }
   .gift-slide-copy { padding: 25px 20px 18px; }
-  .gift-slide-img { height: 200px; }
+  .gift-slide-img { height: clamp(220px, 76vw, 350px); padding: 12px; }
   .gift-filters { grid-template-columns: 1fr; }
   .gift-products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .gift-product div { padding: 10px; }
@@ -51,7 +51,7 @@
 .samira-christmas-banner .container { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 22px; align-items: center; min-height: 190px; padding-block: 16px; }
 .samira-christmas-banner h2 { color: #fff8eb; margin: 0 0 6px; font-size: clamp(1.55rem, 3vw, 2.8rem); }
 .samira-christmas-banner p { margin: 0 0 12px; }
-.samira-christmas-banner img { width: 100%; height: clamp(115px, 20vw, 212px); object-fit: cover; object-position: center; border-radius: 12px; }
+.samira-christmas-banner img { width: 100%; height: clamp(115px, 20vw, 212px); object-fit: contain; object-position: center; border-radius: 12px; background: #fbf7ef; }
 @media (max-width: 520px) {
   .samira-christmas-banner .container { gap: 12px; }
 }
