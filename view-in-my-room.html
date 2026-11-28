@@ -13,12 +13,14 @@ body{margin:0;background:#faf8f3;color:#101f3a;font:16px/1.55 system-ui,sans-ser
 </head>
 <body>
 <div class="shd-festive">
-    <a href="/hampers?collection=Christmas#gift-catalogue">
-      <span class="shd-festive-bow" aria-hidden="true"></span>
-      <img class="shd-festive-santa" src="/assets/christmas-santa-portrait.webp" width="56" height="56" alt="Santa Claus">
-      <span class="shd-festive-label">Shop this Christmas season <span aria-hidden="true">→</span></span>
-      <span class="shd-festive-bow" aria-hidden="true"></span>
+    <a href="/hampers?collection=Christmas#gift-catalogue" aria-label="Shop this Christmas season">
+      <video width="820" height="184" muted loop playsinline preload="metadata"
+        poster="/assets/christmas-ribbons-still.webp" aria-hidden="true"
+        onloadedmetadata="if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { this.muted = true; this.play().then(() => { this.parentElement.nextElementSibling.hidden = false; }).catch(() => {}); }">
+        <source src="/assets/christmas-ribbons.mp4" type="video/mp4">
+      </video>
     </a>
+    <button type="button" hidden onclick="const video = this.previousElementSibling.firstElementChild; if (video.paused) { video.play().then(() => { this.textContent = 'Pause animation'; }).catch(() => {}); } else { video.pause(); this.textContent = 'Play animation'; }">Pause animation</button>
   </div>
 
 <main>
