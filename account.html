@@ -198,7 +198,7 @@
       if (accMode === "signup") {
         el.innerHTML = `
           <div style="background:var(--blush);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:20px;font-size:0.9rem;color:var(--rose-deep)">
-            🎉 Join free and get <strong>10% off one item in your first order</strong> plus existing member perks. <a href="rewards.html">Explore our upcoming store-credit rewards</a> — your verified account will be used when the program launches.
+            🎉 Join free and get <strong>10% off one item in your first order</strong> plus existing member perks. <a href="rewards.html">Explore our upcoming store-credit rewards</a> — sign in to view your store credit.
           </div>
           <form onsubmit="return requestCode(event)">
             <div class="field"><label>Full name</label><input id="suName" autocomplete="name" required></div>
@@ -398,7 +398,7 @@
       document.getElementById("accWrap").innerHTML = `
         <div style="padding:20px 24px;margin-bottom:18px;border:1px solid #dfd0b2;border-radius:12px;background:#faf6ed">
           <strong style="display:block;color:#0b1f3a;margin-bottom:8px">🎁 Earn more with Samira Rewards</strong>
-          <p style="margin:0 0 12px">Explore the upcoming Samira Rewards program and its eligibility rules.</p>
+          <p style="margin:0 0 12px">See how to earn and redeem Samira Rewards store credit.</p>
           ${instagramUrl ? `<a href="${instagramUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Follow us on Instagram ↗</a>` : '<span>Instagram link currently unavailable.</span>'}
           <p style="font-size:12px;margin:12px 0 0"><a href="rewards.html">View all Samira Rewards and member benefits</a> · <a href="policy.html?doc=rewards">Rewards Policy</a>.</p>
         </div>

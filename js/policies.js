@@ -49,10 +49,10 @@ const FAQ_ITEMS = [
 const POLICIES = {
   rewards: {
     title: "Samira Rewards Policy",
-    intro: "These terms describe the planned Samira Rewards store-credit program. Rewards are not available until the program is officially launched.",
+    intro: "These terms explain how members earn and redeem Samira Rewards store credit.",
     body: `
       <h3>1. Membership and earning</h3>
-      <p>Membership is free. Signed-in members earn $5 on eligible completed orders with a product subtotal above $100 AUD, excluding delivery, and $2 once for a confirmed newsletter subscription. Eligible members receive $10 once per year on their birthday, subject to verification. Account creation does not earn store credit; existing first-order benefits remain separate.</p>
+      <p>Membership is free. Signed-in members earn $5 after delivery on eligible paid orders with a product subtotal above $100 AUD, excluding delivery, and $2 once for a confirmed newsletter subscription. Eligible members receive $10 once per year on their birthday, subject to verification. Account creation does not earn store credit; existing first-order benefits remain separate.</p>
       <p>Proposed social media rewards of $5 per platform (Instagram, TikTok and YouTube) are not available unless and until platform compliance and verification are confirmed. Clicking a link does not earn credit.</p>
       <h3>2. Redeeming store credit</h3>
       <p>Redeem up to $20 AUD per eligible order with a product subtotal of at least $300 AUD, after regular member pricing and before reward redemption, excluding delivery. The maximum accumulated reward balance is $100 AUD. Credits cannot be used for delivery, purchased gift cards or cash, or transferred to another account.</p>
