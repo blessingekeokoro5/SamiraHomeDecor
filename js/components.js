@@ -342,6 +342,8 @@ function buildHeader() {
     </div>`;
 
   return `
+  <link rel="stylesheet" href="/css/christmas-ribbon.css">
+  <div class="shd-christmas-ribbon"><a class="shd-christmas-ribbon-link" href="/hampers?collection=Christmas#gift-catalogue">Shop Christmas Gifts &amp; Hampers</a></div>
   <div class="top-utility">
     <div class="container top-utility-inner">
       <div class="tu-left"><a href="policy.html?doc=returns">✓ 30-Day Returns · Free shipping over $3,500</a></div>
