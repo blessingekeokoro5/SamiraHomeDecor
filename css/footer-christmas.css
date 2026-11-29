@@ -8,8 +8,8 @@
 .fr-seasonal-address > div:first-child { min-width: 0; }
 .fr-christmas-scene {
   position: relative;
-  flex: 0 1 clamp(66px, 22vw, 116px);
-  height: clamp(98px, 31vw, 148px);
+  flex: 0 1 clamp(110px, 34vw, 180px);
+  height: clamp(145px, 42vw, 205px);
   margin-inline-start: auto;
   overflow: hidden;
   pointer-events: none;
@@ -24,7 +24,7 @@
 }
 .fr-christmas-tree {
   position: absolute;
-  inset: 21% 5% 11%;
+  inset: 17% 12% 19%;
   background:
     radial-gradient(circle at 50% 17%, #e9c580 0 2px, transparent 3px),
     radial-gradient(circle at 60% 39%, #e9c580 0 2px, transparent 3px),
@@ -32,7 +32,7 @@
     radial-gradient(circle at 66% 66%, #f5deaa 0 2px, transparent 3px),
     radial-gradient(circle at 25% 74%, #e9c580 0 2px, transparent 3px),
     radial-gradient(circle at 49% 76%, #dcb470 0 2px, transparent 3px),
-    linear-gradient(100deg, #17493a, #35715b 47%, #133c33);
+    repeating-linear-gradient(165deg, transparent 0 17px, #fff0b966 18px 20px, transparent 21px 32px), linear-gradient(100deg, #98601c, #f6d77b 35%, #fff0b4 48%, #b78028 72%, #e6bd58);
   clip-path: polygon(50% 0%, 67% 29%, 60% 29%, 81% 56%, 71% 56%, 100% 86%, 57% 86%, 57% 100%, 43% 100%, 43% 86%, 0% 86%, 29% 56%, 19% 56%, 40% 29%, 33% 29%);
 }
 .fr-christmas-snow { position: absolute; inset: 0; overflow: hidden; }
@@ -54,3 +54,12 @@
 @media (prefers-reduced-motion: reduce) {
   .fr-snow-visible .fr-christmas-snow i { animation: none; }
 }
+
+.fr-christmas-gifts { position:absolute; inset:auto 3% 5% 3%; height:28%; display:flex; align-items:flex-end; justify-content:center; gap:4px; }
+.fr-christmas-gifts i { position:relative; display:block; width:22%; height:var(--h); background:linear-gradient(90deg,#0002,transparent 35%,#fff2),var(--gift); border-radius:2px; box-shadow:0 2px 5px #0005; }
+.fr-christmas-gifts i::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,transparent 40%,var(--ribbon) 40% 60%,transparent 60%),linear-gradient(0deg,transparent 55%,var(--ribbon) 55% 70%,transparent 70%); }
+.fr-christmas-gifts i::after { content:""; position:absolute; width:65%; height:8px; left:17%; top:-7px; background:var(--ribbon); clip-path:polygon(0 0,50% 45%,100% 0,100% 80%,50% 60%,0 80%); }
+.fr-christmas-gifts i:nth-child(1){--gift:#a52639;--ribbon:#f4d27b;--h:62%;}
+.fr-christmas-gifts i:nth-child(2){--gift:#235b48;--ribbon:#f6e6c0;--h:86%;}
+.fr-christmas-gifts i:nth-child(3){--gift:#f2e6d1;--ribbon:#ad263b;--h:50%;}
+.fr-christmas-gifts i:nth-child(4){--gift:#345785;--ribbon:#e9c46b;--h:73%;}
