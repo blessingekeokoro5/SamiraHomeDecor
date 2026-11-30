@@ -5,8 +5,8 @@
   flex-wrap: wrap;
   gap: .25rem .85rem;
   padding: .4rem .9rem;
-  background: #ead6a1;
-  color: #0b1f3a;
+  background: #0b1f3a;
+  color: #fff;
   text-align: center;
   font-size: .875rem;
 }
@@ -20,9 +20,14 @@
   font: inherit;
   cursor: pointer;
 }
+.holiday-bar [data-holiday-open] {
+  background: #ead6a1;
+  color: #0b1f3a;
+  font-weight: 700;
+}
 .holiday-bar [data-holiday-dismiss] {
   background: transparent;
-  color: #0b1f3a;
+  color: #fff;
   min-width: 32px;
   font-size: 1.25rem;
 }
