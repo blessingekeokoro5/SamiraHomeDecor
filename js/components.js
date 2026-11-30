@@ -1012,7 +1012,7 @@ function renderSeasonalCollections(header) {
   const packaging = [wrapping, "Gift Packaging", "/assets/packaging/gift-packaging-branded-box.webp"];
   const homeTiles = [
     gifts,
-    ["/home-decor", "Home Décor", "/assets/nav/home-decor.png"],
+    ["/home-decor", "Home Décor", "/assets/home-decor-kitchen.webp"],
     ["/dining", "Dining & Entertaining", "/assets/products/lx59.webp"],
     packaging
   ];
