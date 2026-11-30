@@ -1,6 +1,6 @@
 /* Holiday dates are midnight in Adelaide (ACDT). */
 const HolidayClosure = (() => {
-  const start = Date.parse("2026-12-06T00:00:00+10:30");
+  const start = Date.parse("2026-12-20T00:00:00+10:30");
   const end = Date.parse("2027-02-08T00:00:00+10:30");
   const dispatchText = "Dispatches from 8 February 2027";
   const exempt = product => /^(gift(s| cards?| hampers?)?|hampers?|packaging|lifestyle gifts)$/i.test(product.cat || "")
@@ -21,7 +21,7 @@ const HolidayClosure = (() => {
       </aside>
       <dialog class="holiday-dialog" aria-labelledby="holiday-title">
         <h2 id="holiday-title">🎄 Holiday Closure Notice</h2>
-        <p>Samira Home Decor will take a Christmas and New Year break from <strong>6 December 2026</strong> and reopen on <strong>8 February 2027</strong>.</p>
+        <p>Samira Home Decor will take a Christmas and New Year break from <strong>20 December 2026</strong> and reopen on <strong>8 February 2027</strong>.</p>
         <p><strong>Already placed an order?</strong> Your order will be dispatched as advised in your email. Existing orders are proceeding as planned, with deliveries completed by <strong>18 December 2026</strong>.</p>
         <p>Checkout stays open throughout the break. <strong>Gifts &amp; Packaging orders dispatch as usual.</strong> All other new orders placed during the break dispatch from <strong>8 February 2027</strong>.</p>
         <p>You can browse our collections, save favourites to your wishlist and plan future purchases. Thank you for your support. We look forward to welcoming you back in February!</p>
@@ -48,7 +48,7 @@ const HolidayClosure = (() => {
         return;
       }
       const hours = Math.ceil((start - now) / 3600000);
-      countdown.textContent = `Starts 6 December · ${Math.floor(hours / 24)}d ${hours % 24}h to go`;
+      countdown.textContent = `Starts 20 December · ${Math.floor(hours / 24)}d ${hours % 24}h to go`;
     }
     const timer = setInterval(update, 30000);
     update();
