@@ -1009,7 +1009,7 @@ function renderSeasonalCollections(header) {
   const corporate = "/hampers?collection=Promotional%20Gift%20Packs#gift-catalogue";
   const wrapping = "/packaging#signature-packaging";
   const gifts = ["/hampers", "Gifts & Hampers", "/assets/cat-gifting.png"];
-  const packaging = [wrapping, "Gift Packaging", "/assets/packaging/ribbon-box.webp"];
+  const packaging = [wrapping, "Gift Packaging", "/assets/packaging/gift-packaging-branded-box.webp"];
   const homeTiles = [
     gifts,
     ["/home-decor", "Home Décor", "/assets/nav/home-decor.png"],
