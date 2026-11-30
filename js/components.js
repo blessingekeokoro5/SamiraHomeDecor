@@ -1019,7 +1019,7 @@ function renderSeasonalCollections(header) {
   const giftTiles = [
     [christmas, "Christmas Hampers", festivePhoto],
     ["/hamper-maker", "Custom Hampers", gifts[2]],
-    [corporate, "Corporate Gift Packs", "/assets/cat-lifestyle.png"],
+    [corporate, "Corporate Gift Packs", "/assets/corporate-gift-packs.webp"],
     packaging
   ];
   const roomEdits = {
