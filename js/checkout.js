@@ -81,6 +81,9 @@ function shipCountry() {
 // Australian delivery estimate: worked out from each item's arrival window
 // worked out from today's date; the slowest item in the cart wins.
 function cartShipDays(days) {
+  if (getCart().some(i => HolidayClosure.delayed(findProduct(i.id) || i))) {
+    return "see dispatch timing by item";
+  }
   if (shipCountry() !== "Australia") return days;
   const cart = getCart();
   if (typeof isGiftOrder === "function" && isGiftOrder(cart)) {
@@ -280,6 +283,7 @@ function renderCheckout() {
     const prod = (typeof findProduct === "function") ? findProduct(i.id) : null;
     const src = i.img || (prod && (prod.img || (prod.imgs && prod.imgs[0]))) || ("assets/products/" + i.id + ".jpg");
     const key = String(i.key || i.id).replace(/'/g, "\\'");
+    const holidayDispatch = HolidayClosure.delayed(prod || i);
     const fixed = i.giftCard || i.hamper || String(i.id).startsWith("hamper-");
     return `
     <div class="cx-item">
@@ -289,8 +293,8 @@ function renderCheckout() {
           <span class="cx-name">${i.name}${(i.colour || i.size) ? `<small>${[i.colour, i.size].filter(Boolean).join(" · ")}</small>` : ""}${i.contents ? `<small>${i.contents}</small>` : ""}</span>
           <span class="cx-acts">${prod ? `<button type="button" class="cx-heart${(typeof isWishlisted === "function" && isWishlisted(i.id)) ? " on" : ""}" aria-label="Save to wishlist" onclick="toggleWishlist('${i.id}', this);this.classList.toggle('on')">♡</button>` : ""}<button type="button" class="cx-del" aria-label="Remove ${i.name}" onclick="coRemove('${key}')">🗑</button></span>
         </div>
-        ${(prod && typeof isPreorder === "function" && isPreorder(prod)) ? `<small class="co-preorder">⏳ Pre-order · ${preorderTermsLink("Pre-Order Terms")}</small>${typeof DeliveryRequest !== "undefined" ? DeliveryRequest.html([Object.assign({},prod,i)],{},"dispatch") : ""}` : ""}
-        ${i.giftCard ? "" : prod && prod.supplierProductUuid ? `` : `<small class="co-eta" data-gift="${(i.hamper || String(i.id).startsWith("hamper-")) ? 1 : 0}" data-idx="${idx}">🚚 Arrives ${(i.hamper || String(i.id).startsWith("hamper-")) ? fmtBizRange(giftWindow(i, window._fulfil === "express")) : arriveRange(prod || i)}</small>`}
+        ${(!holidayDispatch && prod && typeof isPreorder === "function" && isPreorder(prod)) ? `<small class="co-preorder">⏳ Pre-order · ${preorderTermsLink("Pre-Order Terms")}</small>${typeof DeliveryRequest !== "undefined" ? DeliveryRequest.html([Object.assign({},prod,i)],{},"dispatch") : ""}` : ""}
+        ${holidayDispatch ? `<small class="holiday-dispatch">${HolidayClosure.dispatchText}</small>` : i.giftCard ? "" : prod && prod.supplierProductUuid ? `` : `<small class="co-eta" data-gift="${(i.hamper || String(i.id).startsWith("hamper-")) ? 1 : 0}" data-idx="${idx}">🚚 Arrives ${(i.hamper || String(i.id).startsWith("hamper-")) ? fmtBizRange(giftWindow(i, window._fulfil === "express")) : arriveRange(prod || i)}</small>`}
         <div class="cx-bottom">
           <span class="cx-price">${linePrice(i) < i.price ? `<s>${money(i.price * i.qty)}</s> ` : ""}<strong>${money(linePrice(i) * i.qty)}</strong>${linePrice(i) < i.price ? `<em>Member price</em>` : ""}</span>
           ${fixed ? `<span class="cx-qtyfix">Qty ${i.qty}</span>` : `<span class="cx-qty"><button type="button" aria-label="One less" onclick="coQty('${key}', ${i.qty - 1})">−</button><span>${i.qty}</span><button type="button" aria-label="One more" onclick="coQty('${key}', ${i.qty + 1})">+</button></span>`}
@@ -491,7 +495,9 @@ function setFulfil(mode) {
   const note = document.getElementById("fulfilNote");
   const gift = isGiftOrder(getCart());
   const opt = !gift && expressOptFee() > 0;
-  if (note && opt) note.innerHTML = mode === "express"
+  if (note && getCart().some(i => HolidayClosure.delayed(findProduct(i.id) || i))) {
+    note.textContent = "See the dispatch timing shown for each item in your cart.";
+  } else if (note && opt) note.innerHTML = mode === "express"
     ? "⚡ <strong>Express</strong>arrives " + fmtArriveRange(ARRIVE_EXPRESS) + ". Adds $" + expressOptFee().toLocaleString("en-AU") + " to shipping ($7,000 per furniture item)."
     : "🚚 <strong>Standard</strong>about 4 weeks. Your arrival dates are shown below.";
   else if (note) note.innerHTML = !gift ? "🚚 Delivered to your door. Your arrival dates are shown below."

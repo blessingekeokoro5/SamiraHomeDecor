@@ -224,8 +224,10 @@
   </style>
   <link rel="stylesheet" href="css/reviews.css?v=3">
   <script src="js/reviews.js?v=11" defer></script>
+  <link rel="stylesheet" href="/css/holiday-closure.css?v=1">
 </head>
 <body data-page="product.html">
+  <div id="holidayNotice"></div>
   <div id="site-header"></div>
 
   <section class="section" style="padding-top:40px">
@@ -288,6 +290,7 @@
   <script src="js/cart.js?v=41"></script>
   <script src="js/delivery-request.js?v=1"></script>
   <script src="js/main.js?v=22"></script>
+  <script src="/js/holiday-closure.js?v=1"></script>
   <script>
     // Category → breadcrumb path (differs per category). Final crumb = the product's type.
     const CAT_TREE = {
@@ -692,6 +695,7 @@
         : ["Living Room", "Furniture", "Home Décor"].includes(p.cat)
           ? '<p><a href="luxury-home-styling-guide.html">Luxury home styling guide</a></p>'
           : "";
+      const holidayDispatch = HolidayClosure.delayed(p);
       wrap.innerHTML = `
         <div class="pdp">
           ${galleryHtml}
@@ -743,6 +747,7 @@
               </div>
               <button class="btn btn--primary" onclick="addToCart('${p.id}', pdpQty, pdpColour, pdpSize, pdpSizePrice)">${(typeof isPreorder === "function" && isPreorder(p)) ? "Pre-order" : "Add to cart"}</button>
             </div>
+            ${holidayDispatch ? `<p class="holiday-dispatch">${HolidayClosure.dispatchText}</p>` : ""}
             <a class="pdp-product-whatsapp" href="https://wa.me/61451609398?text=${encodeURIComponent('Hi Samira Home Decor, I have a question about '+p.name+' (Product ID: '+p.id+'). Product link: https://samirahomedecor.com.au/product.html?id='+encodeURIComponent(p.id))}" target="_blank" rel="noopener noreferrer" aria-label="Ask about ${p.name.replace(/"/g, '&quot;')} on WhatsApp" style="display:flex;align-items:center;gap:14px;background:#0b1f3a;border:1px solid #c6a15b;border-radius:10px;padding:15px 17px;margin:15px 0 18px;color:#fff;text-decoration:none;min-height:68px">
               <span aria-hidden="true" style="display:grid;place-items:center;background:#fff;color:#128c50;border-radius:50%;width:40px;height:40px;flex-shrink:0;font-size:22px">☏</span>
               <span style="flex:1"><strong style="display:block;font-size:16px">Ask us on WhatsApp</strong><small style="display:block;margin-top:3px;font-size:13px;color:#e9edf3">Sizing, finishes &amp; delivery</small></span>
@@ -753,8 +758,8 @@
               <span style="flex:1"><strong style="display:block;font-size:15px">Shop online with confidence</strong><small style="display:block;margin:5px 0 7px;font-size:13px;color:#4d5a6a">Understand your return options before you order.</small><span style="font-size:13px;font-weight:700;text-decoration:underline">View eligibility &amp; return conditions</span></span>
               <span aria-hidden="true" style="font-size:24px;color:#a47d37">›</span>
             </a>
-            ${(typeof isPreorder === "function" && isPreorder(p)) ? `<div class="pdp-preorder" style="margin:-4px 0 16px;text-align:center;font-size:.92rem;color:var(--body)">Expected to arrive ${p.arriveBy ? "by " : ""}<strong style="color:var(--ink)">${preorderExpected(p)}</strong><div style="margin-top:4px;font-size:.84rem">${preorderTermsLink()}</div></div>` : ""}`}
-            ${isSoldOut(p) ? `<p role="status" style="color:#8b342d;font-weight:700">Sold Out — currently unavailable.</p>` : p.price == null ? (p.tag !== "Coming Out Soon" ? "" : `<p style="margin:2px 0 16px;font-size:0.92rem;color:var(--body)"><strong style="color:var(--ink)">Coming out soon.</strong> This kit is on its way and product photos are being uploaded. Enquire now to hear first when it's ready.</p>`) : `<div style="margin:2px 0 16px;font-size:0.92rem;color:var(--body)">
+            ${(!holidayDispatch && typeof isPreorder === "function" && isPreorder(p)) ? `<div class="pdp-preorder" style="margin:-4px 0 16px;text-align:center;font-size:.92rem;color:var(--body)">Expected to arrive ${p.arriveBy ? "by " : ""}<strong style="color:var(--ink)">${preorderExpected(p)}</strong><div style="margin-top:4px;font-size:.84rem">${preorderTermsLink()}</div></div>` : ""}`}
+            ${isSoldOut(p) ? `<p role="status" style="color:#8b342d;font-weight:700">Sold Out — currently unavailable.</p>` : holidayDispatch ? "" : p.price == null ? (p.tag !== "Coming Out Soon" ? "" : `<p style="margin:2px 0 16px;font-size:0.92rem;color:var(--body)"><strong style="color:var(--ink)">Coming out soon.</strong> This kit is on its way and product photos are being uploaded. Enquire now to hear first when it's ready.</p>`) : `<div style="margin:2px 0 16px;font-size:0.92rem;color:var(--body)">
               ${p.readyDining
                 ? `<strong>✓ Ready to ship</strong>
                   <div class="pdp-delcalc" style="margin-top:12px;padding:12px 14px;border:1px solid #E8DCC8;border-radius:10px;background:#fff">
@@ -831,6 +836,7 @@
             <a class="pdp-trade" href="trade.html">🧳 <span><strong>Shopping for a business?</strong> Join our Trade &amp; Commercial Program for exclusive trade pricing →</span></a>
           </div>
         </div>`;
+      HolidayClosure.mount(p);
       pdpMemberUnit = (p.sizes && p.sizes.length && p.sizes[0].memberPrice) ? p.sizes[0].memberPrice : null;
       pdpSetTotals();
 

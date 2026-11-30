@@ -15,6 +15,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon-sys.png">
   <link rel="stylesheet" href="css/styles.css?v=71">
+  <link rel="stylesheet" href="/css/holiday-closure.css?v=1">
 </head>
 <body data-page="cart.html">
   <div id="site-header"></div>
@@ -50,6 +51,7 @@
   </div>
 
   <div id="site-footer"></div>
+  <script src="/js/holiday-closure.js?v=1"></script>
   <script src="js/data.js?v=99"></script>
   <script src="js/adairs-bathroom.js?v=1"></script>
   <script src="js/components.js?v=99"></script>
@@ -137,7 +139,7 @@
           <div class="cl-info">
             <div class="cl-cat">${i.cat}</div>
             <h3 class="cl-name">${i.name}${(i.colour || i.size) ? ` <small>· ${[i.colour, i.size].filter(Boolean).join(" · ")}</small>` : ""}</h3>
-            ${(function () { const pp = (typeof findProduct === "function") ? findProduct(i.id) : null; return (pp && typeof isPreorder === "function" && isPreorder(pp)) ? `<div class="cl-preorder" style="font-size:.8rem;color:#0B1F3A;margin:2px 0 4px">⏳ Pre-order · expected ${pp.arriveBy ? "by " : ""}${preorderExpected(pp, true)} · ${preorderTermsLink("Terms")}</div>${typeof DeliveryRequest !== "undefined" ? DeliveryRequest.html([Object.assign({},pp,i)],{},"dispatch") : ""}` : ""; })()}
+            ${(function () { const pp = (typeof findProduct === "function") ? findProduct(i.id) : null; return HolidayClosure.delayed(pp || i) ? `<small class="holiday-dispatch">${HolidayClosure.dispatchText}</small>` : (pp && typeof isPreorder === "function" && isPreorder(pp)) ? `<div class="cl-preorder" style="font-size:.8rem;color:#0B1F3A;margin:2px 0 4px">⏳ Pre-order · expected ${pp.arriveBy ? "by " : ""}${preorderExpected(pp, true)} · ${preorderTermsLink("Terms")}</div>${typeof DeliveryRequest !== "undefined" ? DeliveryRequest.html([Object.assign({},pp,i)],{},"dispatch") : ""}` : ""; })()}
             ${i.packaging ? `<p class="cl-pack">🎁 ${i.packaging}${i.dispatch ? ` · <strong>${i.dispatch}</strong>` : ""}</p>` : ""}
             ${sku ? `<div class="cl-sku">${sku}</div>` : ""}
             ${afterDisc >= 3500 ? `<div class="cl-bonus">BONUS: FREE DELIVERY</div>` : ""}
