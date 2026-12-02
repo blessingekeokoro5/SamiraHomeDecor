@@ -8,8 +8,10 @@ const HolidayClosure = (() => {
   const delayed = (product, now = Date.now()) => now >= start && now < end && !exempt(product);
 
   const page = location.pathname.replace(/\/$/, "").replace(/\.html$/i, "").split("/").pop().toLowerCase();
-  const giftPage = /^(gifts?(?:[-& ].*)?|packaging(?:-.*)?|hamper(?:s|-.*)?|corporate-gifting(?:-.*)?|lifestyle)$/.test(page)
-    || (page === "shop" && exempt({ cat: new URLSearchParams(location.search).get("cat") }));
+  const excludedCollection = value => /^(?:gifts?|packaging|hampers?|corporate[- ]gifting|lifestyle)(?:$|[- &])/i.test(value || "");
+  const params = new URLSearchParams(location.search);
+  const giftPage = excludedCollection(page)
+    || (page === "shop" && (excludedCollection(params.get("cat")) || excludedCollection(params.get("collection"))));
   let shown = false;
 
   function mount(product) {
@@ -25,12 +27,6 @@ const HolidayClosure = (() => {
     shown = true;
 
     host.innerHTML = `
-      <aside class="holiday-bar" aria-label="Holiday closure notice">
-        <strong>🎄 Holiday Closure Notice</strong>
-        <span data-holiday-countdown></span>
-        <button type="button" data-holiday-open>Read holiday notice</button>
-        <button type="button" data-holiday-dismiss aria-label="Dismiss holiday announcement">×</button>
-      </aside>
       <dialog class="holiday-dialog" aria-labelledby="holiday-title">
         ${page === "cleaning-services" ? `<h2 id="holiday-title">🎄 Cleaning Services Holiday Notice</h2>
         <p><strong>Cleaning bookings for 2026 are now closed.</strong> We’re completing confirmed bookings before our Christmas and New Year closure on <strong>20 December 2026</strong>.</p>
@@ -47,35 +43,7 @@ const HolidayClosure = (() => {
         <form method="dialog"><button type="submit">Close notice</button></form>
       </dialog>`;
 
-    const dialog = host.querySelector("dialog");
-    const countdown = host.querySelector("[data-holiday-countdown]");
-    host.querySelector("[data-holiday-open]").onclick = () => dialog.showModal();
-    host.querySelector("[data-holiday-dismiss]").onclick = () => {
-      clearInterval(timer);
-      host.remove();
-    };
-    function update() {
-      const now = Date.now();
-      if (now >= end) {
-        clearInterval(timer);
-        host.remove();
-        return;
-      }
-      if (now >= start) {
-        countdown.textContent = "Shop online anytime · Gifts & Packaging dispatch as usual · Other orders processed from 8 February";
-        return;
-      }
-      const hours = Math.ceil((start - now) / 3600000);
-      countdown.textContent = `Starts 20 December · ${Math.floor(hours / 24)}d ${hours % 24}h to go`;
-    }
-    const timer = setInterval(update, 30000);
-    update();
-    try {
-      if (!sessionStorage.getItem("shd-holiday-popup-v2")) {
-        dialog.showModal();
-        sessionStorage.setItem("shd-holiday-popup-v2", "1");
-      }
-    } catch {}
+    host.querySelector("dialog").showModal();
   }
 
   document.addEventListener("DOMContentLoaded", () => mount());

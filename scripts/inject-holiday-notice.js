@@ -2,8 +2,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const assets = [
-  ["holiday-closure.css", '  <link rel="stylesheet" href="/css/holiday-closure.css?v=3">'],
-  ["holiday-closure.js", '  <script defer src="/js/holiday-closure.js?v=4"></script>'],
+  ["holiday-closure.css", '  <link rel="stylesheet" href="/css/holiday-closure.css?v=4">'],
+  ["holiday-closure.js", '  <script defer src="/js/holiday-closure.js?v=5"></script>'],
 ];
 
 const skip = new Set(["assets", "node_modules", "netlify", "scripts", "gift-photos", "vendor"]);
@@ -22,7 +22,7 @@ function addNotice(directory) {
           // Preserve script order for pages that explicitly use HolidayClosure.
           updated = updated.replace(
             name === "holiday-closure.js" ? /holiday-closure\.js\?v=\d+/g : /holiday-closure\.css\?v=\d+/g,
-            name + (name.endsWith(".js") ? "?v=4" : "?v=3"),
+            name + (name.endsWith(".js") ? "?v=5" : "?v=4"),
           );
         } else {
           updated = updated.replace(/<\/head>/i, closing => tag + "\n" + closing);

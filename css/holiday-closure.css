@@ -1,16 +1,4 @@
-.holiday-bar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: .25rem .85rem;
-  padding: .4rem .9rem;
-  background: #0b1f3a;
-  color: #fff;
-  text-align: center;
-  font-size: .875rem;
-}
-.holiday-bar button, .holiday-dialog button {
+.holiday-dialog button {
   border: 0;
   border-radius: .3rem;
   padding: .35rem .6rem;
@@ -20,18 +8,9 @@
   font: inherit;
   cursor: pointer;
 }
-.holiday-bar [data-holiday-open] {
-  background: #ead6a1;
-  color: #0b1f3a;
-  font-weight: 700;
-}
-.holiday-bar [data-holiday-dismiss] {
-  background: transparent;
-  color: #fff;
-  min-width: 32px;
-  font-size: 1.25rem;
-}
 .holiday-dialog {
+  box-sizing: border-box;
+  overflow: auto;
   margin: auto;
   width: min(34rem, calc(100% - 2rem));
   max-height: calc(100% - 2rem);
