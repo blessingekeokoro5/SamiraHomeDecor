@@ -32,7 +32,10 @@ const HolidayClosure = (() => {
         <button type="button" data-holiday-dismiss aria-label="Dismiss holiday announcement">×</button>
       </aside>
       <dialog class="holiday-dialog" aria-labelledby="holiday-title">
-        <h2 id="holiday-title">🎄 Holiday Closure Notice</h2>
+        ${page === "cleaning-services" ? `<h2 id="holiday-title">🎄 Cleaning Services Holiday Notice</h2>
+        <p><strong>Cleaning bookings for 2026 are now closed.</strong> We’re completing confirmed bookings before our Christmas and New Year closure on <strong>20 December 2026</strong>.</p>
+        <p>Cleaning Services will reopen on <strong>8 February 2027</strong>.</p>
+        <p>Thank you for your support. <strong>Happy holidays!</strong></p>` : `<h2 id="holiday-title">🎄 Holiday Closure Notice</h2>
         <p>Samira Home Decor will be taking a Christmas and New Year break from <strong>20 December 2026</strong>, reopening on <strong>8 February 2027</strong>.</p>
         <h3>Existing Orders</h3>
         <p>If you have already placed an order, it will be processed and dispatched as advised. All confirmed orders will be completed before <strong>18 December 2026</strong>.</p>
@@ -40,7 +43,7 @@ const HolidayClosure = (() => {
         <p>Our <strong>Gifts &amp; Packaging</strong> collection will continue trading throughout the holiday period, with orders being processed and dispatched as usual.</p>
         <h3>All Other Collections</h3>
         <p>Orders placed for furniture, home décor, and other product categories during the closure period will be processed from <strong>8 February 2027</strong>.</p>
-        <p>In the meantime, you're welcome to browse our collections, save your favourites to your wishlist, and plan your future purchases. Thank you for your continued support, and we look forward to serving you in 2027. <strong>Happy holidays!</strong></p>
+        <p>In the meantime, you're welcome to browse our collections, save your favourites to your wishlist, and plan your future purchases. Thank you for your continued support, and we look forward to serving you in 2027. <strong>Happy holidays!</strong></p>`}
         <form method="dialog"><button type="submit">Close notice</button></form>
       </dialog>`;
 
