@@ -10,7 +10,7 @@
   #  • the trusted server-side price catalogue (checkout can't drift from shop)
   #  • the sitemap and collection links (so new products get crawled)
   #  • the Google Shopping feed (so new products reach Merchant Center)
-  command = "node scripts/gen-catalogue.js && node scripts/gen-sitemap.js && node scripts/gen-feed.js"
+  command = "node scripts/gen-catalogue.js && node scripts/gen-sitemap.js && node scripts/gen-feed.js && node scripts/inject-holiday-notice.js"
 
 [functions]
   node_bundler = "esbuild"

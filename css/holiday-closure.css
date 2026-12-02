@@ -43,6 +43,9 @@
 }
 .holiday-dialog::backdrop { background: rgb(11 31 58 / .65); }
 .holiday-dialog h2, .holiday-dialog p { margin: 0 0 .9rem; }
+.holiday-dialog h3 { margin: 0 0 .3rem; font-size: 1rem; font-weight: 700; }
+.holiday-dialog h2 { font-size: clamp(1.35rem, 4vw, 1.8rem); }
+.holiday-dialog p { line-height: 1.5; }
 .holiday-dispatch {
   display: block;
   margin: .35rem 0;
