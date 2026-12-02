@@ -40,7 +40,7 @@ const HolidayClosure = (() => {
         <p>Our <strong>Gifts &amp; Packaging</strong> collection will continue trading throughout the holiday period, with orders being processed and dispatched as usual.</p>
         <h3>All Other Collections</h3>
         <p>Orders placed for furniture, home décor, and other product categories during the closure period will be processed from <strong>8 February 2027</strong>.</p>
-        <p>In the meantime, you're welcome to browse our collections, save your favourites to your wishlist, and plan your future purchases. Thank you for your continued support, and we look forward to serving you in 2027.</p>
+        <p>In the meantime, you're welcome to browse our collections, save your favourites to your wishlist, and plan your future purchases. Thank you for your continued support, and we look forward to serving you in 2027. <strong>Happy holidays!</strong></p>
         <form method="dialog"><button type="submit">Close notice</button></form>
       </dialog>`;
 
