@@ -74,6 +74,8 @@ const EXPRESS_EXTRA = 150;   // extra charge for Express on gift orders (AUD), k
 const WELCOME_CODE = "WELCOME10";
 const WELCOME_PCT = 10;
 
+const WEEKLY_FLASH_SALES_ENABLED = false;
+
 // Same deterministic weekly schedule as getFlashSale() in js/components.js.
 function isoWeekKey(d) {
   const dt = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
@@ -90,6 +92,7 @@ function flashForDate(d) {
 }
 // Largest flash-sale % live in any time zone (UTC-12 to UTC+14) right now.
 function flashPctNow(nowMs) {
+  if (!WEEKLY_FLASH_SALES_ENABLED) return 0;
   let best = 0;
   for (let offMin = -12 * 60; offMin <= 14 * 60; offMin += 15) {
     const local = new Date(nowMs + offMin * 60000); // read with getUTC* = shopper's wall clock

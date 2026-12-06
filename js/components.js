@@ -758,6 +758,7 @@ function isoWeekKey(d) {
 }
 function hashInt(n) { n = (n ^ 61) ^ (n >>> 16); n = n + (n << 3); n = n ^ (n >>> 4); n = Math.imul(n, 0x27d4eb2d); n = n ^ (n >>> 15); return Math.abs(n); }
 
+const WEEKLY_FLASH_SALES_ENABLED = false;
 const FLASH_DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 // Deterministic flash config for the ISO week containing a given date
@@ -768,6 +769,7 @@ function flashForDate(d) {
 function fmtHour12(h) { const ap = h >= 12 ? "pm" : "am"; return `${((h + 11) % 12) + 1}${ap}`; }
 
 function getFlashSale(now) {
+  if (!WEEKLY_FLASH_SALES_ENABLED) return { active: false };
   now = now || new Date();
   const f = flashForDate(now);
   const start = new Date(now); start.setHours(f.startHour, 0, 0, 0);
@@ -779,6 +781,7 @@ function getFlashSale(now) {
 
 // Is the flash sale tomorrow? (for the day-before teaser)
 function getUpcomingFlash(now) {
+  if (!WEEKLY_FLASH_SALES_ENABLED) return { isTomorrow: false };
   now = now || new Date();
   const tomorrow = new Date(now); tomorrow.setDate(now.getDate() + 1);
   const f = flashForDate(tomorrow);
