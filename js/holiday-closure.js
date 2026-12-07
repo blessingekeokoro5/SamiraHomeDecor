@@ -38,7 +38,7 @@ const HolidayClosure = (() => {
         <h3>2. Gifts &amp; Packaging — Open</h3>
         <p>Orders processed and dispatched as usual.</p>
         <h3>3. Furniture, Home Décor &amp; Other Collections</h3>
-        <p>Shop as usual. Order processing resumes <strong>8 February 2027</strong>.</p>
+        <p>You’re welcome to browse these collections during our holiday break. You can place orders for these items from <strong>8 February 2027</strong>, when we reopen.</p>
         <p>Thank you for your support. <strong>Happy holidays!</strong></p>`}
         <form method="dialog"><button type="submit">Close notice</button></form>
       </dialog>`;
