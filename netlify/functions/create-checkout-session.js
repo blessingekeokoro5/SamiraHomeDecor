@@ -2,6 +2,7 @@ const { createRedemption, settleRedemption } = require("./_rewards-redemption");
 const { authenticate: authenticateRewardsMember } = require("./rewards-balance");
 const { quoteSuppliers } = require("./lib/supplier-delivery");
 const FurnitureFreight = require("../../js/furniture-freight.js");
+const KitchenDelivery = require("../../js/kitchen-delivery.js");
 /* ============================================================
    Samira Home Decor — Create Stripe Checkout Session  (Netlify Function)
    ------------------------------------------------------------
@@ -282,6 +283,7 @@ function resolveLine(raw, member) {
     shipFee: p.shipFee != null ? p.shipFee : null,
     arriveBy: p.arriveBy || null,
     auOnly: !!p.auOnly,
+    kitchenStandardDelivery: !!p.kitchenStandardDelivery,
     preorder: !!p.preorder,
     expected: p.preorder ? expectedText(p) : "",
   };
@@ -334,6 +336,9 @@ function shippingFor(country, fulfil, lines, afterDiscount, postcode, decorQuote
   }
   const heavyFloor = FurnitureFreight.heavyMinimum(lines, postcode, country);
   if (heavyFloor) { res.amount = Math.max(res.amount, heavyFloor + (ready.surcharge || 0) + (ready.mixedSurcharge || 0)); res.label = 'Furniture delivery'; }
+  const kitchenFee = KitchenDelivery.standardFee(lines);
+  res.amount = round2(res.amount + kitchenFee);
+  if (kitchenFee && /^Free/.test(res.label)) res.label = 'Standard delivery';
   // The slowest arrive-by date decides when the whole order arrives.
   const latest = lines.reduce((m, l) => (l.arriveBy ? Math.max(m, bizDaysUntil(l.arriveBy)) : m), 0);
   if (latest && (!res.days || latest > res.days[1])) res.days = [Math.max(1, latest - 5), latest];
@@ -346,7 +351,7 @@ function shippingBase(country, fulfil, lines, afterDiscount) {
   // Express-only items (sofas) carry their own delivery fee per item and
   // are left out of the weight-based quote. Keep in step with js/checkout.js.
   const expressFee = round2(lines.reduce((n, l) => n + (l.expressShip ? l.expressShip * l.qty : 0), 0));
-  const rest = lines.filter((l) => !l.expressShip && !l.shipFee && !l.readyDining);
+  const rest = lines.filter((l) => !l.expressShip && !l.shipFee && !l.readyDining && !l.kitchenStandardDelivery);
   let amount = 0;
   if (rest.length) {
     const kg = round2(Math.max(rest.reduce((n, l) => n + l.weight * l.qty, 0), 0.1));
