@@ -480,11 +480,6 @@ function buildHeader() {
       </div>
     </div>
     <div class="nav-main" id="navMain" aria-hidden="true">${navMain}</div>
-    <nav aria-label="Shop departments" style="border-block:1px solid var(--line);background:var(--cream);overflow-x:auto">
-      <div style="display:flex;gap:8px;align-items:center;width:max-content;margin-inline:auto;padding:8px 16px">
-        ${SAMIRA_DEPARTMENTS.map(([key, label, url]) => `<a href="${url}" class="pill">${label.replaceAll("&", "&amp;")}</a>`).join("")}
-      </div>
-    </nav>
     <div class="nav-cats-row" id="navCatsRow">
       <div class="container">
         <ul class="nav-cats" id="navCats">
