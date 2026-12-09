@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="canonical" href="https://samirahomedecor.com.au/kitchenware.html">
   <title>Kitchenware Collection | Samira Home Decor</title>
-  <meta name="description" content="The Samira Home Decor Kitchenware collection is being refreshed.">
+  <meta name="description" content="Explore kitchen tools, cookware, appliances and food storage at Samira Home Decor.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Samira Home Decor">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,9 +26,13 @@
       <div class="breadcrumb"><a href="index.html">Home</a> / Kitchenware</div>
       <div class="section-head">
         <h1>Kitchenware</h1>
-        <p>We’re refreshing our kitchenware collection. Explore the rest of the shop while we prepare the new range.</p>
-        <a class="btn btn--outline btn--pill" href="shop.html">Browse the shop</a>
+        <p>Shop cookware, kitchen tools, appliances and everyday essentials.</p>
       </div>
+      <div class="shop-bar">
+        <label class="shop-sort">Category <select id="kitchenCategory"><option value="">Shop all kitchenware</option></select></label>
+        <span id="kitchenCount" class="shop-count" role="status"></span>
+      </div>
+      <div class="grid grid-4" id="roomGrid"></div>
     </div>
   </main>
 
@@ -39,5 +43,27 @@
   <script src="js/components.js?v=100"></script>
   <script src="js/cart.js?v=39"></script>
   <script src="js/main.js?v=22"></script>
+  <script>
+    (() => {
+      const products = PRODUCTS.filter(product => product.cat === "Kitchenware");
+      const category = document.getElementById("kitchenCategory");
+      for (const name of [...new Set(products.map(product => product.sub).filter(Boolean))].sort()) {
+        category.add(new Option(name, name));
+      }
+      const requested = new URLSearchParams(location.search).get("sub");
+      if (Array.from(category.options).some(option => option.value === requested)) category.value = requested;
+
+      function renderKitchenware() {
+        const selection = products.filter(product => !category.value || product.sub === category.value);
+        const count = selection.length;
+        renderProducts("roomGrid", selection);
+        document.getElementById("kitchenCount").textContent = count + (count === 1 ? " item" : " items");
+        initReveal();
+      }
+
+      category.addEventListener("change", renderKitchenware);
+      renderKitchenware();
+    })();
+  </script>
 </body>
 </html>
