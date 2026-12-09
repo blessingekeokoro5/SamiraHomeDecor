@@ -53,9 +53,9 @@
     .gp-snow i { position: absolute; top: -12px; left: var(--x); width: var(--r); height: var(--r); border-radius: 50%; background: #fff; opacity: .8; animation: gp-fall var(--t) var(--d) linear infinite; }
     @keyframes gp-fall { to { top: 105%; transform: translateX(22px); } }
     .gp-christmas-bar { display: flex; background: #0e3b2d; border-block: 1px solid #b38b50; }
-    .gp-christmas-window { min-width: 0; flex: 1; overflow: hidden; }
-    .gp-christmas-track { display: flex; width: max-content; animation: gp-scroll 26s linear infinite; }
-    .gp-christmas-track ul { display: flex; align-items: center; width: max-content; gap: 28px; margin: 0; padding: 10px 14px; list-style: none; white-space: nowrap; }
+    .gp-christmas-window { min-width: 0; flex: 1; overflow: hidden; container-type: inline-size; }
+    .gp-christmas-track { display: flex; width: max-content; animation: gp-scroll 44s linear infinite; }
+    .gp-christmas-track ul { display: flex; align-items: center; width: max-content; min-width: 100cqw; justify-content: space-between; gap: 28px; margin: 0; padding: 10px 14px; list-style: none; white-space: nowrap; }
     .gp-christmas-track a, .gp-christmas-copy-label, .gp-christmas-toggle { color: #fff3d7; font-size: .85rem; }
     .gp-christmas-track a:focus-visible { outline: 2px solid #e1bf82; outline-offset: 2px; }
     .gp-christmas-track li::before { content: "✦"; color: #e1bf82; margin-right: 12px; }
@@ -90,10 +90,36 @@
 
   <section class="gp-christmas" aria-labelledby="gp-christmas-title">
     <div class="gp-christmas-bar">
-      <nav class="gp-christmas-window" aria-label="Christmas collections">
+      <nav class="gp-christmas-window" aria-label="Gift collections">
         <div class="gp-christmas-track">
-          <ul><li><a href="/hampers?collection=Christmas#gift-catalogue">Christmas Hampers</a></li><li><a href="/hamper-maker">Custom Gifts</a></li><li><a href="/hampers?collection=Promotional%20Gift%20Packs#gift-catalogue">Corporate Gift Packs</a></li><li><a href="/packaging#signature-packaging">Gift Packaging</a></li></ul>
-          <ul aria-hidden="true" inert><li><span class="gp-christmas-copy-label">Christmas Hampers</span></li><li><span class="gp-christmas-copy-label">Custom Gifts</span></li><li><span class="gp-christmas-copy-label">Corporate Gift Packs</span></li><li><span class="gp-christmas-copy-label">Gift Packaging</span></li></ul>
+          <ul>
+            <li><a href="/hampers?collection=Christmas#gift-catalogue">Christmas Hampers</a></li>
+            <li><a href="/hamper-maker">Build Your Own Hamper</a></li>
+            <li><a href="/hampers?collection=Promotional%20Gift%20Packs#gift-catalogue">Corporate Gift Packs</a></li>
+            <li><a href="/packaging">Gift Packaging</a></li>
+            <li><a href="/hampers?collection=lifestyle#gift-catalogue">Lifestyle Gifts</a></li>
+            <li><a href="/gift-cards.html">Gift Cards</a></li>
+            <li><a href="/hampers?collection=Homewares#gift-catalogue">Home &amp; Housewarming Gifts</a></li>
+            <li><a href="/hampers?collection=Custom%20Gift%20Sets#gift-catalogue">Custom Gift Sets</a></li>
+            <li><a href="/hampers?collection=Travel%20%26%20Leisure#gift-catalogue">Travel &amp; Leisure Gifts</a></li>
+            <li><a href="/hampers?collection=Health%20%26%20Wellbeing#gift-catalogue">Wellness Gifts</a></li>
+            <li><a href="/hampers?collection=Hampers%20%26%20Confectionery#gift-catalogue">Hampers &amp; Sweet Treats</a></li>
+            <li><a href="/hampers#gift-catalogue">Explore All Gifts</a></li>
+          </ul>
+          <ul aria-hidden="true" inert>
+            <li><span class="gp-christmas-copy-label">Christmas Hampers</span></li>
+            <li><span class="gp-christmas-copy-label">Build Your Own Hamper</span></li>
+            <li><span class="gp-christmas-copy-label">Corporate Gift Packs</span></li>
+            <li><span class="gp-christmas-copy-label">Gift Packaging</span></li>
+            <li><span class="gp-christmas-copy-label">Lifestyle Gifts</span></li>
+            <li><span class="gp-christmas-copy-label">Gift Cards</span></li>
+            <li><span class="gp-christmas-copy-label">Home &amp; Housewarming Gifts</span></li>
+            <li><span class="gp-christmas-copy-label">Custom Gift Sets</span></li>
+            <li><span class="gp-christmas-copy-label">Travel &amp; Leisure Gifts</span></li>
+            <li><span class="gp-christmas-copy-label">Wellness Gifts</span></li>
+            <li><span class="gp-christmas-copy-label">Hampers &amp; Sweet Treats</span></li>
+            <li><span class="gp-christmas-copy-label">Explore All Gifts</span></li>
+          </ul>
         </div>
       </nav>
       <button class="gp-christmas-toggle" type="button" aria-label="Pause Christmas effects">❚❚</button>
