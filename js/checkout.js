@@ -108,7 +108,7 @@ function cartWeight() {
       return;
     }
     const p = (typeof findProduct === "function") ? findProduct(i.id) : null;
-    if (p && (p.expressShip || p.shipFee || p.readyDining)) return; // own delivery fee
+    if (p && (p.expressShip || p.shipFee || p.readyDining || p.kitchenStandardDelivery)) return; // own delivery fee
     const raw = (p && p.weight) != null ? p.weight : i.weight;
     let w = null;
     // First number only"88 kg / 100 kg" must read as 88, not 88100.
@@ -160,7 +160,7 @@ function shipQuote(afterDisc) {
   const z = SHIP_ZONES[shipCountry()] || SHIP_ZONES["Australia"];
   const weight = cartWeight();
   const xfee = expressShipFee();
-  const hasRest = getCart().some(function (i) { const p = (!i.giftCard && !i.hamper && typeof findProduct === "function") ? findProduct(i.id) : null; return !i.giftCard && !(p && (p.expressShip || p.shipFee || p.readyDining)); });
+  const hasRest = getCart().some(function (i) { const p = (!i.giftCard && !i.hamper && typeof findProduct === "function") ? findProduct(i.id) : null; return !i.giftCard && !(p && (p.expressShip || p.shipFee || p.readyDining || p.kitchenStandardDelivery)); });
   let fee = hasRest ? Math.round((z.base + z.perKg * weight) * 100) / 100 : 0;
   // Heavy orders (over 50kg) are never less than $205 to deliver. Keep in step with shippingBase() on the server.
   if (hasRest && weight > HEAVY_KG) fee = Math.max(fee, HEAVY_MIN_FEE);
@@ -171,7 +171,7 @@ function shipQuote(afterDisc) {
   const ofee = (window._fulfil === "express" && !isGiftOrder(getCart())) ? expressOptFee() : 0;
   const heavyFloor = FurnitureFreight.heavyMinimum(supplierLines, (document.getElementById("coPost") || {}).value, shipCountry());
   if (heavyFloor) fee = Math.max(fee, heavyFloor + (ready.surcharge || 0) + (ready.mixedSurcharge || 0));
-  fee += ofee;
+  fee += ofee + KitchenDelivery.standardFee(supplierLines);
   return { pending:ready.pending, reason:ready.reason, mixedSurcharge:ready.mixedSurcharge, quoteRequired:ready.quoteRequired, freightMessage:ready.message, surcharge:ready.surcharge, fee, weight, days:ready.days?[Math.max(z.days[0],ready.days[0]),Math.max(z.days[1],ready.days[1])]:z.days, freeOver:z.freeOver, express:xfee>0 };
 }
 
