@@ -154,6 +154,74 @@ const CAT_IMG = {
   sale:      "assets/hero.jpg"
 };
 
+const SAMIRA_DEPARTMENTS = [
+  [
+    "offers",
+    "Offers",
+    "collections.html?dept=offers"
+  ],
+  [
+    "sale",
+    "Sale",
+    "sale.html"
+  ],
+  [
+    "cooking",
+    "Cooking",
+    "collections.html?dept=cooking"
+  ],
+  [
+    "appliances",
+    "Appliances",
+    "collections.html?dept=appliances"
+  ],
+  [
+    "knives",
+    "Knives",
+    "collections.html?dept=knives"
+  ],
+  [
+    "bedroom-bathroom",
+    "Bedroom & Bathroom",
+    "collections.html?dept=bedroom-bathroom"
+  ],
+  [
+    "kitchenware",
+    "Kitchenware",
+    "kitchenware.html"
+  ],
+  [
+    "bakeware",
+    "Bakeware",
+    "collections.html?dept=bakeware"
+  ],
+  [
+    "dining",
+    "Dining",
+    "collections.html?dept=dining"
+  ],
+  [
+    "living",
+    "Living",
+    "collections.html?dept=living"
+  ],
+  [
+    "pets",
+    "Pets",
+    "collections.html?dept=pets"
+  ],
+  [
+    "brands",
+    "Brands",
+    "collections.html?dept=brands"
+  ],
+  [
+    "gifting",
+    "Gifting",
+    "collections.html?dept=gifting"
+  ]
+];
+
 function buildHeader() {
   const page = document.body.dataset.page || "";
 
@@ -412,6 +480,11 @@ function buildHeader() {
       </div>
     </div>
     <div class="nav-main" id="navMain" aria-hidden="true">${navMain}</div>
+    <nav aria-label="Shop departments" style="border-block:1px solid var(--line);background:var(--cream)">
+      <div class="container" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;padding-block:8px">
+        ${SAMIRA_DEPARTMENTS.map(([key, label, url]) => `<a href="${url}" class="pill">${label.replaceAll("&", "&amp;")}</a>`).join("")}
+      </div>
+    </nav>
     <div class="nav-cats-row" id="navCatsRow">
       <div class="container">
         <ul class="nav-cats" id="navCats">
