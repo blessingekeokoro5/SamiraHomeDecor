@@ -129,6 +129,7 @@ PRODUCTS.forEach((p) => {
     supplierProductId: p.supplierProductId || null,
     supplierOptions: p.supplierOptions || null,
     supplierCost: num(p.supplierCost),
+    kitchenStandardDelivery: !!p.kitchenStandardDelivery,
     freightClass: p.freightClass || null,
     chairSets: p.chairSets || 1,
     furniture: isFurniture(p),
