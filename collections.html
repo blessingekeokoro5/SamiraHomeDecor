@@ -26,13 +26,19 @@
     .department-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top: 8px; }
     .department-actions:empty { display:none; }
   </style>
-  <link rel="stylesheet" href="css/department-slideshow.css?v=1">
+  <link rel="stylesheet" href="css/department-slideshow.css?v=2">
 </head>
 <body data-page="collections.html">
   <div id="site-header"></div>
   <main class="section department-main">
     <div class="container">
       <div class="breadcrumb"><a href="index.html">Home</a> / Collections</div>
+      <div class="section-head collection-intro">
+        <h1 id="departmentTitle">Shop collections</h1>
+        <p id="departmentTotal" hidden></p>
+        <a class="btn btn--dark collection-explore" id="departmentExplore" href="#departmentFilter" hidden>Explore collection →</a>
+        <div id="departmentActions" class="department-actions"></div>
+      </div>
       <nav id="departmentLinks" class="kitchen-departments" aria-label="Shop departments">
         <h2>Shop by department</h2>
         <div class="kitchen-department-controls" hidden>
@@ -42,11 +48,6 @@
           <button type="button" data-department-play aria-label="Pause department slideshow">Pause</button>
         </div>
       </nav>
-      <div class="section-head">
-        <h1 id="departmentTitle">Shop collections</h1>
-        <p id="departmentTotal"></p>
-        <div id="departmentActions" class="department-actions"></div>
-      </div>
       <div class="shop-bar" id="departmentFilter" hidden>
         <label class="shop-sort">Filter <select id="departmentType"><option value="">View all</option></select></label>
         <span class="shop-count" id="departmentCount" role="status"></span>
@@ -126,7 +127,9 @@
       byId("departmentTotal").textContent = products.length
         ? products.length.toLocaleString("en-AU") + (products.length === 1 ? " item available" : " items available")
         : kitchenPromotion ? "There are no current Kitchenware promotions to show." : "Explore more collections while this range is being prepared.";
+      byId("departmentTotal").hidden = false;
       if (!products.length) return;
+      byId("departmentExplore").hidden = false;
       const type = byId("departmentType");
       const more = byId("departmentMore");
       const group = p => department === "brands" ? p.brand : (p.departmentTypes?.[department] || p.kitchenType || p.sub || p.cat);
