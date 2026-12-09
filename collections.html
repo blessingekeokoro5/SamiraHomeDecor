@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Collections | Samira Home Decor</title>
+  <meta name="description" content="Browse Samira Home Decor collections by department and product type.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Samira Home Decor">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon-sys.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-sys-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-sys-192.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon-sys.png">
+  <link rel="stylesheet" href="css/styles.css?v=70">
+  <style>
+    .department-links { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 0 28px; }
+    .department-links a[aria-current="page"] { background:#0b1f3a; color:#fff; }
+    .department-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+  </style>
+</head>
+<body data-page="collections.html">
+  <div id="site-header"></div>
+  <main class="section">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Collections</div>
+      <nav id="departmentLinks" class="department-links" aria-label="Shop by department"></nav>
+      <div class="section-head">
+        <h1 id="departmentTitle">Shop collections</h1>
+        <p id="departmentTotal"></p>
+        <div id="departmentActions" class="department-actions"></div>
+      </div>
+      <div class="shop-bar" id="departmentFilter" hidden>
+        <label class="shop-sort">Filter <select id="departmentType"><option value="">View all</option></select></label>
+        <span class="shop-count" id="departmentCount" role="status"></span>
+      </div>
+      <div class="grid grid-4" id="departmentGrid"></div>
+      <p style="text-align:center"><button class="btn btn--outline" id="departmentMore" type="button" hidden>Show more products</button></p>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/data.js?v=105"></script>
+  <script src="js/adairs-bathroom.js?v=1"></script>
+  <script src="js/components.js?v=105"></script>
+  <script src="js/cart.js?v=40"></script>
+  <script src="js/main.js?v=22"></script>
+  <script>
+    (() => {
+      const department = new URLSearchParams(location.search).get("dept") || "cooking";
+      const byId = id => document.getElementById(id);
+      const link = (label, url) => {
+        const element = document.createElement("a");
+        element.className = "pill";
+        element.textContent = label;
+        element.href = url;
+        return element;
+      };
+      const title = SAMIRA_DEPARTMENTS.find(([key]) => key === department)?.[1];
+      if (title) {
+        byId("departmentTitle").textContent = title;
+        document.title = title + " | Samira Home Decor";
+      }
+      for (const [key, label, url] of SAMIRA_DEPARTMENTS) {
+        const item = link(label, url);
+        if (key === department) item.setAttribute("aria-current", "page");
+        byId("departmentLinks").append(item);
+      }
+      if (department === "offers") {
+        byId("departmentActions").append(link("Shop current sale", "sale.html"), link("Browse member benefits", "rewards.html"));
+        return;
+      }
+      if (department === "bedroom-bathroom") {
+        byId("departmentActions").append(link("Bedroom", "bedroom.html"), link("Bathroom", "bathroom.html"));
+      }
+      if (department === "gifting") {
+        byId("departmentActions").append(link("Gifts, Packaging & Lifestyle", "gifts-packaging.html"));
+      }
+      if (department === "dining") {
+        byId("departmentActions").append(link("Dining furniture", "dining.html"));
+      }
+      const products = PRODUCTS.filter(p => {
+        if (p.comingSoon || p.price == null) return false;
+        if (department === "brands") return Boolean(p.brand);
+        if (department === "bedroom-bathroom") return ["Bedroom", "Bathroom"].includes(p.cat);
+        if (department === "living") return p.departments?.includes(department) || ["Living Room", "Home Décor"].includes(p.cat);
+        if (department === "dining") return p.departments?.includes(department) || p.cat === "Dining";
+        if (department === "cooking") return p.departments?.includes(department) || (p.cat === "Kitchenware" && ["Cookware", "Cookware Sets"].includes(p.sub));
+        if (department === "appliances") return p.departments?.includes(department) || (p.cat === "Kitchenware" && ["Food Preparation Appliances", "Kitchen Appliances"].includes(p.sub));
+        return p.departments?.includes(department);
+      });
+      byId("departmentTotal").textContent = products.length
+        ? products.length.toLocaleString("en-AU") + (products.length === 1 ? " item available" : " items available")
+        : "Explore more collections while this range is being prepared.";
+      if (!products.length) return;
+      const type = byId("departmentType");
+      const more = byId("departmentMore");
+      const group = p => department === "brands" ? p.brand : (p.departmentTypes?.[department] || p.kitchenType || p.sub || p.cat);
+      const groups = [...new Set(products.map(group).filter(Boolean))].sort((a,b) => a.localeCompare(b, "en-AU"));
+      for (const label of groups) type.add(new Option(label, label));
+      byId("departmentFilter").hidden = false;
+      let shown = 24;
+      function paint() {
+        const selection = products.filter(p => !type.value || group(p) === type.value);
+        const visible = Math.min(shown, selection.length);
+        renderProducts("departmentGrid", selection.slice(0, visible));
+        byId("departmentCount").textContent = "Showing " + visible.toLocaleString("en-AU") + " of " + selection.length.toLocaleString("en-AU");
+        more.hidden = visible >= selection.length;
+        initReveal();
+      }
+      type.addEventListener("change", () => { shown = 24; paint(); });
+      more.addEventListener("click", () => { shown += 24; paint(); });
+      paint();
+    })();
+  </script>
+</body>
+</html>
