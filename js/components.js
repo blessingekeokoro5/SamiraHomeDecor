@@ -1056,10 +1056,6 @@ function renderSeasonalCollections(header) {
     "outdoor.html": ["Make room for outdoor celebrations", [
       ["Outdoor Lounges", "/assets/products/lx37.webp"],
       ["Chairs", "/assets/products/lx91.webp"]
-    ]],
-    "kitchenware.html": ["From Christmas prep to the table", [
-      ["Dinnerware", "/assets/nav/kitchenware.png"],
-      ["Bakeware", "/assets/products/kw01-1.webp"]
     ]]
   };
   const edits = {
