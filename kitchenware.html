@@ -22,11 +22,21 @@
     .kitchenware-main .section-head { margin: 12px 0 22px; }
     .kitchenware-main .section-head h1 { margin: 0 0 8px; font-size: clamp(2.2rem, 5vw, 3.75rem); }
     .kitchenware-main .section-head p { margin: 4px auto; }
-    .kitchen-departments { margin: 0 0 20px; text-align: center; }
-    .kitchen-departments h2 { font-size: 1.15rem; margin: 0 0 12px; }
+    .kitchen-departments { margin: 0 0 20px; padding: 14px clamp(12px, 3vw, 30px); border: 1px solid #c6a15b; border-radius: 16px; background: #0b1f3a; color: #fff; text-align: center; }
+    .kitchen-departments h2 { margin: 0 0 10px; color: #fff; font-size: 1.15rem; }
     .kitchen-departments ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; padding: 0; margin: 0; }
-    .kitchen-departments .pill { display: inline-flex; align-items: center; min-height: 40px; }
-    .kitchen-departments [aria-current="page"] { background: #0b1f3a; border-color: #0b1f3a; color: #fff; }
+    .kitchen-departments ul[hidden], .kitchen-department-controls[hidden] { display: none; }
+    .kitchen-departments .pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 14px; background: #fff; border: 1px solid #e5cd98; color: #0b1f3a; text-align: center; line-height: 1.25; }
+    .kitchen-departments .pill:hover, .kitchen-departments [aria-current="page"] { background: #e5cd98; color: #0b1f3a; }
+    .kitchen-departments :focus-visible { outline: 2px solid #f5db9e; outline-offset: 3px; }
+    .kitchen-department-controls { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; }
+    .kitchen-department-controls button { min-width: 44px; min-height: 44px; padding: 4px 10px; border: 1px solid #c6a15b; border-radius: 999px; background: transparent; color: #fff; font: inherit; cursor: pointer; }
+    .kitchen-department-controls button:hover { background: #e5cd98; color: #0b1f3a; }
+    .kitchen-department-controls output { min-width: 3.5ch; color: #f5db9e; font-size: .85rem; }
+    @media (max-width: 600px) {
+      .kitchen-departments ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 98px; }
+      .kitchen-departments .pill { width: 100%; height: 100%; padding-inline: 6px; }
+    }
   </style>
 </head>
 <body data-page="kitchenware.html">
@@ -42,21 +52,33 @@
       </div>
       <nav class="kitchen-departments" aria-label="Shop departments">
         <h2>Shop by department</h2>
-        <ul>
+        <ul data-department-slide aria-label="Departments 1 of 4">
           <li><a class="pill" href="collections.html?dept=offers&amp;range=kitchenware">Offers</a></li>
           <li><a class="pill" href="collections.html?dept=sale&amp;range=kitchenware">Sale</a></li>
           <li><a class="pill" href="collections.html?dept=cooking">Cooking</a></li>
           <li><a class="pill" href="collections.html?dept=appliances">Appliances</a></li>
+        </ul>
+        <ul data-department-slide aria-label="Departments 2 of 4">
           <li><a class="pill" href="collections.html?dept=knives">Knives</a></li>
           <li><a class="pill" href="collections.html?dept=bedroom-bathroom">Bedroom &amp; Bathroom</a></li>
           <li><a class="pill" href="kitchenware.html" aria-current="page">Kitchenware</a></li>
+        </ul>
+        <ul data-department-slide aria-label="Departments 3 of 4">
           <li><a class="pill" href="collections.html?dept=bakeware">Bakeware</a></li>
           <li><a class="pill" href="collections.html?dept=dining">Dining</a></li>
           <li><a class="pill" href="collections.html?dept=living">Living</a></li>
+        </ul>
+        <ul data-department-slide aria-label="Departments 4 of 4">
           <li><a class="pill" href="collections.html?dept=pets">Pets</a></li>
           <li><a class="pill" href="collections.html?dept=brands">Brands</a></li>
           <li><a class="pill" href="collections.html?dept=gifting">Gifting</a></li>
         </ul>
+        <div class="kitchen-department-controls" hidden>
+          <button type="button" data-department-prev aria-label="Previous departments">‹</button>
+          <output aria-live="off" aria-label="Department slide"></output>
+          <button type="button" data-department-next aria-label="Next departments">›</button>
+          <button type="button" data-department-play aria-label="Pause department slideshow">Pause</button>
+        </div>
       </nav>
       <div class="shop-bar">
         <label class="shop-sort">Category <select id="kitchenCategory"><option value="">Shop all kitchenware</option></select></label>
@@ -122,6 +144,53 @@
       type.addEventListener("change", () => { shown = pageSize; renderKitchenware(); });
       more.addEventListener("click", () => { shown += pageSize; renderKitchenware(); });
       updateTypes();
+    })();
+  </script>
+  <script>
+    (() => {
+      const nav = document.querySelector(".kitchen-departments");
+      const slides = [...nav.querySelectorAll("[data-department-slide]")];
+      const controls = nav.querySelector(".kitchen-department-controls");
+      const position = controls.querySelector("output");
+      const play = controls.querySelector("[data-department-play]");
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      let current = 0;
+      let playing = !motion.matches;
+      let timer;
+
+      function show(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, number) => { slide.hidden = number !== current; });
+        position.value = (current + 1) + " / " + slides.length;
+      }
+
+      function schedule() {
+        clearInterval(timer);
+        play.textContent = playing ? "Pause" : "Play";
+        play.setAttribute("aria-label", (playing ? "Pause" : "Play") + " department slideshow");
+        if (playing && !document.hidden && !nav.matches(":hover") && !nav.contains(document.activeElement)) {
+          timer = setInterval(() => show(current + 1), 6500);
+        }
+      }
+
+      function step(direction) {
+        playing = false;
+        show(current + direction);
+        schedule();
+      }
+
+      controls.querySelector("[data-department-prev]").addEventListener("click", () => step(-1));
+      controls.querySelector("[data-department-next]").addEventListener("click", () => step(1));
+      play.addEventListener("click", () => { playing = !playing; schedule(); });
+      nav.addEventListener("mouseenter", schedule);
+      nav.addEventListener("mouseleave", schedule);
+      nav.addEventListener("focusin", schedule);
+      nav.addEventListener("focusout", () => setTimeout(schedule, 0));
+      document.addEventListener("visibilitychange", schedule);
+      motion.addEventListener("change", () => { if (motion.matches) playing = false; schedule(); });
+      controls.hidden = false;
+      show(0);
+      schedule();
     })();
   </script>
 </body>
