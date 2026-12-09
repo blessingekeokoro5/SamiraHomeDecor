@@ -22,20 +22,26 @@
     .department-main .section-head { margin: 12px 0 20px; }
     .department-main .section-head h1 { margin: 0 0 8px; font-size: clamp(2.2rem, 5vw, 3.75rem); }
     .department-main .section-head p { margin: 4px auto; }
-    .department-links { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 0 16px; }
-    .department-links .pill { display:inline-flex; align-items:center; min-height:40px; }
-    .department-links a[aria-current="page"] { background:#0b1f3a; color:#fff; }
     .department-rrp { margin: 6px 14px 14px; color: var(--muted); font-size: .85rem; }
     .department-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top: 8px; }
     .department-actions:empty { display:none; }
   </style>
+  <link rel="stylesheet" href="css/department-slideshow.css?v=1">
 </head>
 <body data-page="collections.html">
   <div id="site-header"></div>
   <main class="section department-main">
     <div class="container">
       <div class="breadcrumb"><a href="index.html">Home</a> / Collections</div>
-      <nav id="departmentLinks" class="department-links" aria-label="Shop by department"></nav>
+      <nav id="departmentLinks" class="kitchen-departments" aria-label="Shop departments">
+        <h2>Shop by department</h2>
+        <div class="kitchen-department-controls" hidden>
+          <button type="button" data-department-prev aria-label="Previous departments">‹</button>
+          <output aria-live="off" aria-label="Department slide"></output>
+          <button type="button" data-department-next aria-label="Next departments">›</button>
+          <button type="button" data-department-play aria-label="Pause department slideshow">Pause</button>
+        </div>
+      </nav>
       <div class="section-head">
         <h1 id="departmentTitle">Shop collections</h1>
         <p id="departmentTotal"></p>
@@ -74,12 +80,24 @@
         byId("departmentTitle").textContent = title;
         document.title = title + " | Samira Home Decor";
       }
-      for (const [key, label, url] of SAMIRA_DEPARTMENTS) {
+      const navigation = byId("departmentLinks");
+      const navigationControls = navigation.querySelector(".kitchen-department-controls");
+      const slideStarts = [0, 4, 7, 10];
+      let slide;
+      for (const [index, [key, label, url]] of SAMIRA_DEPARTMENTS.entries()) {
+        if (slideStarts.includes(index)) {
+          slide = document.createElement("ul");
+          slide.dataset.departmentSlide = "";
+          slide.setAttribute("aria-label", "Departments " + (slideStarts.indexOf(index) + 1) + " of " + slideStarts.length);
+          navigation.insertBefore(slide, navigationControls);
+        }
         const destination = kitchenPromotion && ["offers", "sale"].includes(key)
           ? "collections.html?dept=" + key + "&range=kitchenware" : url;
         const item = link(label, destination);
         if (key === department) item.setAttribute("aria-current", "page");
-        byId("departmentLinks").append(item);
+        const entry = document.createElement("li");
+        entry.append(item);
+        slide.append(entry);
       }
       if (department === "offers" && !kitchenPromotion) {
         byId("departmentActions").append(link("Shop current sale", "sale.html"), link("Browse member benefits", "rewards.html"));
@@ -139,5 +157,6 @@
       paint();
     })();
   </script>
+  <script src="js/department-slideshow.js?v=1"></script>
 </body>
 </html>
