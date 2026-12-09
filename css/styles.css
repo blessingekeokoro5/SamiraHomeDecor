@@ -2458,8 +2458,8 @@ a.svc-display-tile:hover img { transform: scale(1.03); }
 .department-main .shop-bar[hidden] {
   display: none;
 }
-.kitchen-departments .pill,
-.department-links .pill {
+.kitchenware-main .kitchen-departments .pill,
+.department-main .department-links .pill {
   min-height: 44px;
 }
 .kitchenware-main .shop-sort select,
