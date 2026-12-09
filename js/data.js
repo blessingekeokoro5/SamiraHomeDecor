@@ -95,10 +95,9 @@ const MEGA_MENU = [
   {
     key: "kitchen", label: "Kitchenware",
     columns: [
-      { title: "Shop", links: ["Shop All Kitchenware", "New Arrivals", "Bestsellers", "On Sale"] },
-      { title: "Cook & Bake", links: ["Cookware", "Bakeware", "Utensils", "Chopping Boards"] },
-      { title: "Dine", links: ["Dinnerware", "Glassware", "Serveware"] },
-      { title: "Prep & Store", links: ["Storage & Canisters", "Kitchen Linen", "Coffee & Tea"] }
+      { title: "Shop", links: ["Shop All Kitchenware", "Cookware", "Cookware Sets"] },
+      { title: "Preparation", links: ["Food Preparation", "Food Preparation Appliances", "Kitchen Utensils"] },
+      { title: "Kitchen Essentials", links: ["Kitchen Appliances", "Kitchen Accessories", "Coffee & Tea", "Food Storage & Organisation"] }
     ]
   },
   {
@@ -1636,6 +1635,18 @@ const PRODUCTS = [
     ],
     specs: { "Type": "Cushion cover", "Material": "Velvet", "Style": "Diamond quilted", "Closure": "Hidden zip" },
     care: "Machine wash cold on a gentle cycle with like colours; do not tumble dry; cool iron if needed." },
+
+
+  // ── Kitchenware ──
+  {"id":"kt001","sku":"SHD-KT001","name":"8-Compartment Rectangular Snack Box, Ivory","cat":"Kitchenware","room":"Kitchenware","sub":"Food Storage & Organisation","price":66.66,"memberPrice":59.99,"supplierCost":24.99,"profitMarkup":35,"kitchenStandardDelivery":true,"shdMarginApplied":true,"auOnly":true,"tag":"New","img":"https://cdn.shopify.com/s/files/1/0679/4238/3901/files/1050821_HDC_IV_SNACKBOXRECT_LGE_600x600.jpg?v=1782342826","desc":"A rectangular snack box with eight compartments for packing a variety of snacks. Measures 31 × 24 × 6.5 cm."},
+  {"id":"kt002","sku":"SHD-KT002","name":"Stainless Steel Chopping Board, 37 × 27.5 cm","cat":"Kitchenware","room":"Kitchenware","sub":"Food Preparation","price":105.55,"memberPrice":95,"supplierCost":44.99,"profitMarkup":50,"kitchenStandardDelivery":true,"shdMarginApplied":true,"auOnly":true,"tag":"New","img":"https://cdn.shopify.com/s/files/1/0679/4238/3901/files/1049235_BCPREPAREBOARD37X27CMSS_02_600x600.png?v=1765332045","desc":"A satin-finish stainless steel board for everyday chopping and meal prep."},
+  {"id":"kt003","sku":"SHD-KT003","name":"Manual Push Food Chopper, 2 L","cat":"Kitchenware","room":"Kitchenware","sub":"Food Preparation Appliances","price":99.99,"memberPrice":89.99,"supplierCost":39.99,"profitMarkup":50,"kitchenStandardDelivery":true,"shdMarginApplied":true,"auOnly":true,"tag":"New","img":"https://cdn.shopify.com/s/files/1/0679/4238/3901/files/1050728_BC_PREPAREIII_2LPUSHCHOP_1_600x600.jpg?v=1781062633","desc":"A manual push chopper with a 2 L bowl for chopping vegetables and other ingredients without a power cord."},
+  {"id":"kt004","sku":"SHD-KT004","name":"Locking Silicone Kitchen Tongs","cat":"Kitchenware","room":"Kitchenware","sub":"Kitchen Utensils","price":53.33,"memberPrice":48,"supplierCost":12.99,"profitMarkup":35,"kitchenStandardDelivery":true,"shdMarginApplied":true,"auOnly":true,"tag":"New","img":"https://cdn.shopify.com/s/files/1/0679/4238/3901/files/PCP-1047938_600x600.jpg?v=1752716693","desc":"Silicone-tipped tongs with a locking handle for cooking and serving."},
+  {"id":"kt005","sku":"SHD-KT005","name":"Black Stainless Steel Electric Kettle","cat":"Kitchenware","room":"Kitchenware","sub":"Kitchen Appliances","price":122.22,"memberPrice":110,"supplierCost":59.99,"profitMarkup":50,"kitchenStandardDelivery":true,"shdMarginApplied":true,"auOnly":true,"tag":"New","img":"https://cdn.shopify.com/s/files/1/0679/4238/3901/files/PCP-1039348_600x600.jpg?v=1715209287","desc":"A black electric kettle with a brushed stainless steel finish."},
+  {"id":"kt006","sku":"SHD-KT006","name":"Round Spoon Rest","cat":"Kitchenware","room":"Kitchenware","sub":"Kitchen Accessories","price":55.55,"memberPrice":50,"supplierCost":14.99,"profitMarkup":35,"kitchenStandardDelivery":true,"shdMarginApplied":true,"auOnly":true,"tag":"New","img":"https://cdn.shopify.com/s/files/1/0679/4238/3901/files/PCP-1044463_600x600.jpg?v=1702964643","desc":"A round spoon rest that keeps utensils off the benchtop while you cook."},
+  {"id":"kt007","sku":"SHD-KT007","name":"Electric Coffee & Spice Grinder","cat":"Kitchenware","room":"Kitchenware","sub":"Coffee & Tea","price":122.22,"memberPrice":110,"supplierCost":59.99,"profitMarkup":50,"kitchenStandardDelivery":true,"shdMarginApplied":true,"auOnly":true,"tag":"New","img":"https://cdn.shopify.com/s/files/1/0679/4238/3901/products/PCP-1040751_600x600.jpg?v=1730953725","desc":"A compact electric grinder for coffee beans and whole spices."},
+  {"id":"kt008","sku":"SHD-KT008","name":"6-Piece Non-Stick Cookware Set with Grill Pan","cat":"Kitchenware","room":"Kitchenware","sub":"Cookware Sets","price":555.55,"memberPrice":500,"supplierCost":299.99,"profitMarkup":200,"kitchenStandardDelivery":true,"shdMarginApplied":true,"auOnly":true,"tag":"New","img":"https://cdn.shopify.com/s/files/1/0679/4238/3901/products/PCP-1026852_600x600.jpg?v=1679898950","desc":"A non-stick aluminium set with two frypans, a saucepan, a casserole, a grill pan and a sauté pan. Suitable for induction."},
+  {"id":"kt009","sku":"SHD-KT009","name":"32 cm Non-Stick Sauté Pan with Glass Lid","cat":"Kitchenware","room":"Kitchenware","sub":"Cookware","price":199.99,"memberPrice":179.99,"supplierCost":79.99,"profitMarkup":100,"kitchenStandardDelivery":true,"shdMarginApplied":true,"auOnly":true,"tag":"New","img":"https://cdn.shopify.com/s/files/1/0679/4238/3901/products/PCP-1028150_600x600.jpg?v=1679899223","desc":"A 5.2 L cast aluminium sauté pan with a tempered glass lid and an induction-compatible base."},
 
   // ── Lifestyle ──
   { id: "l07", name: "Soft Cotton Face Washer Towels, 10 Pack (450GSM)", cat: "Lifestyle", price: 28.99, memberPrice: 25.99, sku: "SH-10105", tag: "New", ph: "", img: "assets/products/l07.webp",
