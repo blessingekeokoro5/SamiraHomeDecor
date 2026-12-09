@@ -1069,10 +1069,6 @@ function renderSeasonalCollections(header) {
     "hampers.html": ["Find a hamper for every occasion", giftTiles.slice(0, 3)],
     "corporate-gifting.html": ["Corporate gifts for the festive season", [
       giftTiles[2], gifts, packaging
-    ]],
-    "packaging.html": ["Wrap and present your Christmas gifts", [
-      packaging,
-      ["/packaging#bulk", "Bulk Packaging Quotes", "/assets/packaging/box-trio.webp"]
     ]]
   };
   const page = document.body.dataset.page;
