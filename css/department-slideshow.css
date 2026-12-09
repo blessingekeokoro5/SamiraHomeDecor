@@ -13,3 +13,33 @@
   .kitchen-departments ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 98px; }
   .kitchen-departments .pill { width: 100%; height: 100%; padding-inline: 6px; }
 }
+
+/* Collection title and catalogue link. */
+main .section-head.collection-intro {
+  max-width: 720px;
+  margin: 12px auto 20px;
+  padding: clamp(16px, 3.5vw, 32px) clamp(12px, 4vw, 36px);
+  border: 1px solid #c6a15b;
+  background: #fffdf8;
+  box-shadow: inset 0 0 0 5px #fffdf8, inset 0 0 0 6px #e9d8b6;
+  text-align: center;
+}
+main .section-head.collection-intro h1 {
+  margin: 0 0 6px;
+  color: #0b1f3a;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.1;
+}
+main .section-head.collection-intro p {
+  margin: 6px auto 0;
+  color: #504838;
+}
+.collection-intro .collection-explore {
+  margin-top: 12px;
+  min-height: 44px;
+}
+.collection-intro .collection-explore[hidden] { display: none; }
+#kitchenCatalogue, #departmentFilter { scroll-margin-top: 10rem; }
+@media (max-width: 600px) {
+  #kitchenCatalogue, #departmentFilter { scroll-margin-top: 8rem; }
+}
