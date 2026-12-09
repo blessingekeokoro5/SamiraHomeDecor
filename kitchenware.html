@@ -23,7 +23,7 @@
     .kitchenware-main .section-head h1 { margin: 0 0 8px; font-size: clamp(2.2rem, 5vw, 3.75rem); }
     .kitchenware-main .section-head p { margin: 4px auto; }
   </style>
-  <link rel="stylesheet" href="css/department-slideshow.css?v=1">
+  <link rel="stylesheet" href="css/department-slideshow.css?v=2">
 </head>
 <body data-page="kitchenware.html">
   <div id="site-header"></div>
@@ -31,10 +31,10 @@
   <main class="section kitchenware-main">
     <div class="container">
       <div class="breadcrumb"><a href="index.html">Home</a> / Kitchenware</div>
-      <div class="section-head">
+      <div class="section-head collection-intro">
         <h1>Kitchenware</h1>
-        <p>Shop cookware, kitchen tools, appliances and everyday essentials.</p>
         <p id="kitchenTotal" hidden></p>
+        <a class="btn btn--dark collection-explore" href="#kitchenCatalogue">Explore Kitchenware →</a>
       </div>
       <nav class="kitchen-departments" aria-label="Shop departments">
         <h2>Shop by department</h2>
@@ -66,7 +66,7 @@
           <button type="button" data-department-play aria-label="Pause department slideshow">Pause</button>
         </div>
       </nav>
-      <div class="shop-bar">
+      <div class="shop-bar" id="kitchenCatalogue">
         <label class="shop-sort">Category <select id="kitchenCategory"><option value="">Shop all kitchenware</option></select></label>
         <label class="shop-sort" id="kitchenTypeLabel" hidden>Product type <select id="kitchenType"><option value="">All product types</option></select></label>
         <span id="kitchenCount" class="shop-count" role="status"></span>
