@@ -31,9 +31,11 @@
       </div>
       <div class="shop-bar">
         <label class="shop-sort">Category <select id="kitchenCategory"><option value="">Shop all kitchenware</option></select></label>
+        <label class="shop-sort" id="kitchenTypeLabel" hidden>Product type <select id="kitchenType"><option value="">All product types</option></select></label>
         <span id="kitchenCount" class="shop-count" role="status"></span>
       </div>
       <div class="grid grid-4" id="roomGrid"></div>
+      <p style="text-align:center"><button class="btn btn--outline" type="button" id="kitchenMore" hidden>Show more kitchenware</button></p>
     </div>
   </main>
 
@@ -58,16 +60,39 @@
       const requested = new URLSearchParams(location.search).get("sub");
       if (Array.from(category.options).some(option => option.value === requested)) category.value = requested;
 
+      const typeLabel = document.getElementById("kitchenTypeLabel");
+      const type = document.getElementById("kitchenType");
+      const more = document.getElementById("kitchenMore");
+      const pageSize = 24;
+      let shown = pageSize;
+
+      function categoryProducts() {
+        return products.filter(product => !category.value || product.sub === category.value);
+      }
+
       function renderKitchenware() {
-        const selection = products.filter(product => !category.value || product.sub === category.value);
-        const count = selection.length;
-        renderProducts("roomGrid", selection);
-        document.getElementById("kitchenCount").textContent = count + (count === 1 ? " item" : " items");
+        const selection = categoryProducts().filter(product => !type.value || product.kitchenType === type.value);
+        const visible = Math.min(shown, selection.length);
+        renderProducts("roomGrid", selection.slice(0, visible));
+        document.getElementById("kitchenCount").textContent =
+          "Showing " + visible.toLocaleString("en-AU") + " of " + selection.length.toLocaleString("en-AU");
+        more.hidden = visible >= selection.length;
         initReveal();
       }
 
-      category.addEventListener("change", renderKitchenware);
-      renderKitchenware();
+      function updateTypes() {
+        const names = [...new Set(categoryProducts().map(product => product.kitchenType).filter(Boolean))].sort();
+        type.replaceChildren(new Option("All product types", ""));
+        for (const name of names) type.add(new Option(name, name));
+        typeLabel.hidden = !names.length;
+        shown = pageSize;
+        renderKitchenware();
+      }
+
+      category.addEventListener("change", updateTypes);
+      type.addEventListener("change", () => { shown = pageSize; renderKitchenware(); });
+      more.addEventListener("click", () => { shown += pageSize; renderKitchenware(); });
+      updateTypes();
     })();
   </script>
 </body>
