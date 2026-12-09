@@ -83,7 +83,8 @@
     <div class="container">
       <div class="breadcrumb"><a href="index.html">Home</a> / Gifts, Packaging &amp; Lifestyle</div>
       <h1>Gifts, Packaging &amp; Lifestyle</h1>
-      <p>Choose gifts to treat someone special, or packaging for your business.</p>
+      <p id="gift-catalogue-total">Discover gifts for every occasion.</p>
+      <a class="btn btn--dark" style="margin-top:16px" href="/hampers#gift-catalogue">Explore all gifts →</a>
     </div>
   </section>
 
@@ -171,6 +172,27 @@
   <script src="js/main.js?v=22"></script>
   <script>
     if (typeof initReveal === "function") initReveal();
+  </script>
+  <script>
+    fetch('/gifts-collection.json')
+      .then(response => {
+        if (!response.ok) throw new Error('Catalogue unavailable');
+        return response.json();
+      })
+      .then(collection => {
+        const references = new Set();
+        for (const group of collection) {
+          for (const product of group.products) references.add(product.reference);
+        }
+        const total = references.size;
+        if (total) {
+          document.getElementById('gift-catalogue-total').textContent =
+            total.toLocaleString('en-AU') + (total === 1 ? ' gift to discover' : ' gifts to discover');
+        }
+      })
+      .catch(() => {
+        // Keep the invitation and catalogue link available if the count fails to load.
+      });
   </script>
 </body>
 </html>
