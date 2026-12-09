@@ -17,15 +17,22 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon-sys.png">
   <link rel="stylesheet" href="css/styles.css?v=70">
   <style>
-    .department-links { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 0 28px; }
+    .department-main { padding-top: clamp(18px, 3vw, 34px); }
+    .department-main .breadcrumb { margin-bottom: 10px; }
+    .department-main .section-head { margin: 12px 0 20px; }
+    .department-main .section-head h1 { margin: 0 0 8px; font-size: clamp(2.2rem, 5vw, 3.75rem); }
+    .department-main .section-head p { margin: 4px auto; }
+    .department-links { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 0 16px; }
+    .department-links .pill { display:inline-flex; align-items:center; min-height:40px; }
     .department-links a[aria-current="page"] { background:#0b1f3a; color:#fff; }
     .department-rrp { margin: 6px 14px 14px; color: var(--muted); font-size: .85rem; }
-    .department-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+    .department-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top: 8px; }
+    .department-actions:empty { display:none; }
   </style>
 </head>
 <body data-page="collections.html">
   <div id="site-header"></div>
-  <main class="section">
+  <main class="section department-main">
     <div class="container">
       <div class="breadcrumb"><a href="index.html">Home</a> / Collections</div>
       <nav id="departmentLinks" class="department-links" aria-label="Shop by department"></nav>
