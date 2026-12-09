@@ -27,6 +27,7 @@
       <div class="section-head">
         <h1>Kitchenware</h1>
         <p>Shop cookware, kitchen tools, appliances and everyday essentials.</p>
+        <p id="kitchenTotal" hidden></p>
       </div>
       <div class="shop-bar">
         <label class="shop-sort">Category <select id="kitchenCategory"><option value="">Shop all kitchenware</option></select></label>
@@ -46,6 +47,10 @@
   <script>
     (() => {
       const products = PRODUCTS.filter(product => product.cat === "Kitchenware");
+      const total = document.getElementById("kitchenTotal");
+      const count = products.length;
+      total.textContent = count.toLocaleString("en-AU") + (count === 1 ? " item available" : " items available");
+      total.hidden = false;
       const category = document.getElementById("kitchenCategory");
       for (const name of [...new Set(products.map(product => product.sub).filter(Boolean))].sort()) {
         category.add(new Option(name, name));
