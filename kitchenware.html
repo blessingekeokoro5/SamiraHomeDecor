@@ -17,6 +17,13 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon-sys.png">
   <link rel="stylesheet" href="css/styles.css?v=70">
+  <style>
+    .kitchen-departments { margin: 0 0 30px; text-align: center; }
+    .kitchen-departments h2 { font-size: 1.15rem; margin: 0 0 12px; }
+    .kitchen-departments ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; padding: 0; margin: 0; }
+    .kitchen-departments .pill { display: inline-flex; align-items: center; min-height: 40px; }
+    .kitchen-departments [aria-current="page"] { background: #0b1f3a; border-color: #0b1f3a; color: #fff; }
+  </style>
 </head>
 <body data-page="kitchenware.html">
   <div id="site-header"></div>
@@ -29,6 +36,24 @@
         <p>Shop cookware, kitchen tools, appliances and everyday essentials.</p>
         <p id="kitchenTotal" hidden></p>
       </div>
+      <nav class="kitchen-departments" aria-label="Shop departments">
+        <h2>Shop by department</h2>
+        <ul>
+          <li><a class="pill" href="collections.html?dept=offers">Offers</a></li>
+          <li><a class="pill" href="sale.html">Sale</a></li>
+          <li><a class="pill" href="collections.html?dept=cooking">Cooking</a></li>
+          <li><a class="pill" href="collections.html?dept=appliances">Appliances</a></li>
+          <li><a class="pill" href="collections.html?dept=knives">Knives</a></li>
+          <li><a class="pill" href="collections.html?dept=bedroom-bathroom">Bedroom &amp; Bathroom</a></li>
+          <li><a class="pill" href="kitchenware.html" aria-current="page">Kitchenware</a></li>
+          <li><a class="pill" href="collections.html?dept=bakeware">Bakeware</a></li>
+          <li><a class="pill" href="collections.html?dept=dining">Dining</a></li>
+          <li><a class="pill" href="collections.html?dept=living">Living</a></li>
+          <li><a class="pill" href="collections.html?dept=pets">Pets</a></li>
+          <li><a class="pill" href="collections.html?dept=brands">Brands</a></li>
+          <li><a class="pill" href="collections.html?dept=gifting">Gifting</a></li>
+        </ul>
+      </nav>
       <div class="shop-bar">
         <label class="shop-sort">Category <select id="kitchenCategory"><option value="">Shop all kitchenware</option></select></label>
         <label class="shop-sort" id="kitchenTypeLabel" hidden>Product type <select id="kitchenType"><option value="">All product types</option></select></label>
