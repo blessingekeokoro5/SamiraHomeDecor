@@ -180,7 +180,7 @@
     function setCat(c){ hmCat = c; renderPills(); renderItems(); }
 
     function renderItems() {
-      const list = HAMPER_ITEMS.filter(i => i.cat === hmCat);
+      const list = HAMPER_ITEMS.filter(i => i.cat === hmCat && i.id !== "h-gb030");
       document.getElementById("hmItems").innerHTML = list.map(i => {
         const qty = box[i.id] || 0;
         return `<div class="hm-item ${qty ? 'in-box' : ''}">
