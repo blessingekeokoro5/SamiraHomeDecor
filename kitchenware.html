@@ -18,7 +18,11 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon-sys.png">
   <link rel="stylesheet" href="css/styles.css?v=70">
   <style>
-    .kitchen-departments { margin: 0 0 30px; text-align: center; }
+    .kitchenware-main { padding-top: clamp(18px, 3vw, 34px); }
+    .kitchenware-main .section-head { margin: 12px 0 22px; }
+    .kitchenware-main .section-head h1 { margin: 0 0 8px; font-size: clamp(2.2rem, 5vw, 3.75rem); }
+    .kitchenware-main .section-head p { margin: 4px auto; }
+    .kitchen-departments { margin: 0 0 20px; text-align: center; }
     .kitchen-departments h2 { font-size: 1.15rem; margin: 0 0 12px; }
     .kitchen-departments ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; padding: 0; margin: 0; }
     .kitchen-departments .pill { display: inline-flex; align-items: center; min-height: 40px; }
@@ -28,7 +32,7 @@
 <body data-page="kitchenware.html">
   <div id="site-header"></div>
 
-  <main class="section">
+  <main class="section kitchenware-main">
     <div class="container">
       <div class="breadcrumb"><a href="index.html">Home</a> / Kitchenware</div>
       <div class="section-head">
@@ -39,8 +43,8 @@
       <nav class="kitchen-departments" aria-label="Shop departments">
         <h2>Shop by department</h2>
         <ul>
-          <li><a class="pill" href="collections.html?dept=offers">Offers</a></li>
-          <li><a class="pill" href="sale.html">Sale</a></li>
+          <li><a class="pill" href="collections.html?dept=offers&amp;range=kitchenware">Offers</a></li>
+          <li><a class="pill" href="collections.html?dept=sale&amp;range=kitchenware">Sale</a></li>
           <li><a class="pill" href="collections.html?dept=cooking">Cooking</a></li>
           <li><a class="pill" href="collections.html?dept=appliances">Appliances</a></li>
           <li><a class="pill" href="collections.html?dept=knives">Knives</a></li>
